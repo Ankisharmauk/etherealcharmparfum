@@ -44,7 +44,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'A Fragrance Built to Reward This Approach',
-        body: 'Ethereal Charm is formulated at parfum concentration, with a base of sandalwood, amber, and musk that already sits close to the skin. Applied over a well-moisturised, unscented base, it holds its warmth and depth for hours rather than fading with the top notes.'
+        body: 'Ethereal Charm is formulated at parfum concentration. Applied over a well-moisturised, unscented base, its warmth and depth are given the chance to linger.'
       }
     ],
     faq: [
@@ -94,7 +94,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'Where Ethereal Charm Fits',
-        body: 'Ethereal Charm was built around a warm base of sandalwood, amber, and musk designed to sit close to the skin, with rose absolute and iris adding presence without volume. It fits naturally into a skinification mindset: a fragrance chosen for how it feels to wear, not just how it projects.'
+        body: 'Ethereal Charm pairs luminous citrus with the depth of oud. It fits naturally into a skinification mindset: a fragrance chosen for how it feels to wear, not just how it projects.'
       }
     ],
     faq: [
@@ -148,7 +148,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'A Considered Choice for Sensitive Skin',
-        body: 'Ethereal Charm is built on a warm base of sandalwood, amber, and musk with rose absolute and iris at the heart, designed to be worn close to the skin rather than sprayed heavily. As with any fragrance, anyone with known sensitivities should patch test first.'
+        body: 'Ethereal Charm is a parfum of luminous citrus and the depth of oud. As with any fragrance, anyone with known sensitivities should patch test first.'
       }
     ],
     faq: [
@@ -202,7 +202,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'A Gift Idea From Ethereal Charm',
-        body: 'Ethereal Charm is a gender-neutral parfum built on a base of sandalwood, amber, and musk with a heart of rose absolute and iris. It is offered in a 25 ml size and a 10 ml mini, the mini being a low-risk way to introduce someone to the scent. It is warm, close to the skin, and designed to suit a wide range of people.'
+        body: 'Ethereal Charm is a gender-neutral parfum of luminous citrus and the depth of oud. It is offered in a 25 ml size and a 10 ml mini, the mini being a low-risk way to introduce someone to the scent.'
       }
     ],
     faq: [
@@ -305,8 +305,8 @@ export const blogPosts: BlogPost[] = [
         body: 'Set over a base of sandalwood, amber, and musk, rose and iris gain depth and staying power. The woods and amber add warmth beneath the florals, and the musk softens everything into the skin, so the fragrance evolves gradually rather than fading after the top notes disappear.'
       },
       {
-        heading: 'Rose and Iris at the Heart of Ethereal Charm',
-        body: 'Ethereal Charm uses rose absolute and iris as its heart notes, resting on a base of sandalwood, amber, and musk. The florals provide presence and elegance, while the base keeps the fragrance warm and close to the skin, worn at parfum concentration for depth and longevity.'
+        heading: 'The Ethereal Charm Signature',
+        body: 'The formulation of Ethereal Charm is our own, and we keep it private. What we will say is that it is a study in contrast: luminous citrus and the depth of oud, worn at parfum concentration.'
       }
     ],
     faq: [
@@ -356,7 +356,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'A Warm Choice: Ethereal Charm',
-        body: 'Ethereal Charm is built on sandalwood, amber, and musk, with rose absolute and iris at its heart. It is warm, close to the skin, and worn at parfum concentration, which makes it well suited to cooler days.'
+        body: 'Ethereal Charm pairs luminous citrus with the depth of oud, and is worn at parfum concentration.'
       }
     ],
     faq: [
@@ -406,7 +406,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'Ethereal Charm and the Skin Scent Philosophy',
-        body: 'Ethereal Charm was built around warmth and closeness long before "skin scent" became a trend term. Its base of sandalwood, amber, and musk was chosen specifically to sit close to the skin rather than project outward, with the heart notes of rose absolute and iris adding just enough presence to feel complete. It is a fragrance made to be discovered, not announced, worn at parfum concentration so that closeness never means it fades early.'
+        body: 'Ethereal Charm is a fragrance made to be discovered, not announced: luminous citrus and the depth of oud, worn at parfum concentration.'
       }
     ],
     faq: [
@@ -505,8 +505,8 @@ export const blogPosts: BlogPost[] = [
         body: 'Not all amber is equal. Inexpensive amber accords can smell flat, syrupy, or one-dimensional, particularly at lower fragrance concentrations where there is not enough oil present to let the individual resins develop properly. A well-formulated amber, particularly at parfum concentration, should shift over the course of wear: brighter and slightly spiced in the first hours, deepening into something smokier and more resinous by the end of the day. If an amber fragrance smells identical three hours in as it did on application, the formula is likely thin.'
       },
       {
-        heading: 'Amber at the Heart of Ethereal Charm',
-        body: 'Amber sits at the core of Ethereal Charm\'s base, alongside sandalwood, musk, and vetiver, chosen specifically for the way it deepens and warms over the course of a wear rather than sitting static. At parfum concentration, that amber base has room to develop fully, which is why the fragrance feels different (richer, warmer) at hour eight than it did at the moment of application.'
+        heading: 'The Ethereal Charm Signature',
+        body: 'The formulation of Ethereal Charm is our own, and we keep it private. Its signature is a captivating interplay of freshness, warmth and depth: luminous citrus and the depth of oud.'
       }
     ],
     faq: [
@@ -556,7 +556,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'Ethereal Charm and Honest Discovery',
-        body: 'We would rather you discover Ethereal Charm through a genuinely useful description than a vague one: it is a gender-neutral parfum with bergamot and pink pepper at the opening, rose absolute and jasmine at the heart, and sandalwood, amber, and musk at the base, formulated to last eight to twelve hours. If that note list appeals to you on paper, the 10ml Mini is built specifically to let you try it on your own skin before committing to the full bottle.'
+        body: 'We would rather you discover Ethereal Charm on your own skin: a gender-neutral parfum of luminous citrus and the depth of oud. The 10ml Mini is built specifically to let you try it before committing to the full bottle.'
       }
     ],
     faq: [
@@ -606,7 +606,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'A Touch of Gourmand in Ethereal Charm',
-        body: 'Ethereal Charm is not a gourmand fragrance in the strict sense, but its base carries a soft warmth (amber, musk, a hint of sweetness beneath the sandalwood) that draws on the same comforting register the gourmand trend has made popular. It is a reminder that warmth and comfort in fragrance do not require literal dessert notes; they can come from a beautifully balanced base built with the same intention.'
+        body: 'Ethereal Charm is not a gourmand fragrance. Its signature is a contrast of luminous citrus and the depth of oud, a reminder that warmth in fragrance does not require literal dessert notes.'
       }
     ],
     faq: [
@@ -656,7 +656,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'Layering with Ethereal Charm',
-        body: 'Ethereal Charm\'s warm, grounded base of sandalwood, amber, and musk was formulated specifically to work well as an anchor layer: it sits underneath brighter, more seasonal fragrances without fighting for attention, adding depth and longevity rather than competing with the top notes of whatever is layered above it. It is one of the reasons the 10ml Mini has become popular as a layering companion alongside a wearer\'s existing fragrance wardrobe.'
+        body: 'Ethereal Charm, with its interplay of luminous citrus and the depth of oud, is a distinctive signature to wear on its own or to explore in your own layering.'
       }
     ],
     faq: [
@@ -806,7 +806,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'How Ethereal Charm Performs Across Seasons',
-        body: 'Ethereal Charm was built to sit closer to the all-season end of the spectrum: a bright bergamot and pink pepper opening keeps it from feeling heavy in warmer months, while the sandalwood, amber, and musk base gives it enough depth to hold its own once the weather turns cold. It is not marketed as a seasonal fragrance because it was not formulated as one; the balance between its opening and base was deliberately designed to carry across the year.'
+        body: 'Ethereal Charm balances the freshness of luminous citrus with the depth of oud, a contrast that can be worn across the seasons.'
       }
     ],
     faq: [

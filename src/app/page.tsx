@@ -1,11 +1,10 @@
 import type { Metadata } from 'next'
-import GoldParticles from '@/components/GoldParticles'
 import Link from 'next/link'
 import Image from 'next/image'
 import BlackFridaySection from '@/components/BlackFridaySection'
-import PriceTag from '@/components/PriceTag'
-import { products } from '@/data/products'
-import { isPromoActive, unitPrice } from '@/data/promotion'
+import { isPromoActive } from '@/data/promotion'
+import OlfactorySignature from '@/components/OlfactorySignature'
+import ProductShowcase from '@/components/ProductShowcase'
 
 // Rendered per request so the Black Friday Week section and prices follow the server clock (src/data/promotion.ts).
 export const dynamic = 'force-dynamic'
@@ -33,7 +32,7 @@ const faqSchema = {
       name: 'What is Ethereal Charm?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Ethereal Charm is a luxury gender-neutral parfum handcrafted in London, United Kingdom. It is a high-concentration extrait de parfum with warm, sophisticated notes designed to last for hours on skin.',
+        text: 'Ethereal Charm is a luxury gender-neutral parfum handcrafted in London, United Kingdom. It is a high-concentration extrait de parfum with a warm, sophisticated character designed to last for hours on skin.',
       },
     },
     {
@@ -81,7 +80,7 @@ const faqSchema = {
       name: 'What does Ethereal Charm smell like?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Ethereal Charm is a warm, sophisticated fragrance that blends depth, elegance, and a distinctively modern character. It opens with refined brightness and settles into rich, lasting warmth on the skin, evoking quiet luxury and understated confidence.',
+        text: 'Luminous citrus and the depth of oud: a captivating interplay of freshness, warmth and depth, evoking quiet luxury and understated confidence.',
       },
     },
     {
@@ -106,83 +105,37 @@ const speakableSchema = {
   },
 }
 
+// Newest first: add a feature here and the section lays itself out.
+const PRESS = [
+  { outlet: 'La Maison Culture', title: 'Ankita Sharma: Crafting Scent, Story and Modern Luxury', date: '2026-03-09', shown: '9 March 2026', href: 'https://lamaisonculture.com/Article?slug=ankita-sharma-crafting-scent-story-and-modern-luxury' },
+]
+
+const PARTNERS = [
+  { name: 'We Are Slam Society', place: 'Sydney & the Sutherland Shire, Australia', body: 'A sisterhood connecting women through curated events and meaningful community.', href: 'https://www.slamsociety.com.au/', cta: 'Visit' },
+  { name: 'The Big Market London', place: 'London, United Kingdom', body: 'A showcase of the capital’s finest independent makers and small businesses.', href: 'https://www.instagram.com/thebigmarketlondon/', cta: 'Follow' },
+  { name: 'The Lollipop Collective', place: 'Sydney, Australia', body: 'A curated retail community of independent businesses, in collective stores and markets.', href: 'https://www.instagram.com/lollipopcollectivemarkets/', cta: 'Follow' },
+  { name: 'Sydney Boutique Markets', place: 'Rouse Hill, Sydney, Australia', body: 'A monthly pop-up market for emerging designers and independent retailers.', href: 'https://www.sydneyboutiquemarkets.com.au/', cta: 'Visit' },
+]
+
 export default function HomePage() {
   const promoActive = isPromoActive(new Date())
   return (
-    <>
+    <div style={{ background: 'var(--ivory)' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }} />
-      {/* Hero — bokeh video background */}
-      <section className="relative min-h-screen flex items-center overflow-hidden bg-[#C08810]">
 
-        {/* Video */}
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ zIndex: 0 }}
-        >
-          <source src="/videos/bokeh.mp4" type="video/mp4" />
-        </video>
-
-        {/* Overlay — slightly stronger for text contrast */}
-        <div
-          className="absolute inset-0"
-          style={{ background: 'rgba(14, 7, 1, 0.32)', zIndex: 1 }}
-        />
-
-        <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12 w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center pt-24 pb-16">
-          <div>
-            <p
-              className="tracking-[0.3em] uppercase text-xs mb-6 font-medium"
-              style={{ fontFamily: 'var(--font-sans)', color: '#1A0D02' }}
-            >
-              Signature Parfum
-            </p>
-            <h1
-              className="text-5xl md:text-6xl lg:text-7xl font-light text-[#1A0D02] leading-[1.05] mb-8"
-              style={{ fontFamily: 'var(--font-display)' }}
-            >
-              Discover<br />
-              The Essence of<br />
-              Ethereal Charm
-            </h1>
-            <p
-              className="speakable-intro text-base leading-relaxed mb-10 max-w-sm"
-              style={{ fontFamily: 'var(--font-sans)', color: '#2C1A06', opacity: 0.82, textAlign: 'justify' }}
-            >
-              Ethereal Charm is a refined gender-neutral parfum crafted to leave a lasting impression through depth, warmth, and understated elegance. Blending modern sophistication with timeless character, the fragrance is designed for those drawn to quiet luxury and distinctive presence.
-            </p>
-            <div className="flex items-center gap-6">
-              <Link
-                href="/shop"
-                className="inline-block px-8 py-4 bg-[#1A0D02] text-[#F5F0E8] text-xs tracking-[0.2em] uppercase font-medium hover:bg-[#2C1A06] transition-colors duration-300"
-                style={{ fontFamily: 'var(--font-sans)' }}
-              >
-                Shop Now
-              </Link>
-              <Link
-                href="/about"
-                className="text-xs tracking-[0.2em] uppercase font-medium transition-colors duration-300"
-                style={{ fontFamily: 'var(--font-sans)', color: '#1A0D02', opacity: 0.78 }}
-              >
-                Our Story →
-              </Link>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-center">
-            <div className="relative w-72 h-96 md:w-80 md:h-[440px]">
-              <Image
-                src="/images/bottle.png"
-                alt="Ethereal Charm Parfum"
-                fill
-                className="object-contain relative z-10"
-                priority
-              />
-            </div>
+      {/* Hero */}
+      <section className="ec-hero pt-[60px] md:pt-[72px]">
+        <div className="ec-hero-photo">
+          <Image src="/images/parfum-hero-wide.jpg" alt="Ethereal Charm Parfum, made in London, resting on pale travertine in soft light" fill priority sizes="(min-width: 900px) 90vw, 180vw" className="object-cover" style={{ objectPosition: '50% 55%' }} />
+        </div>
+        <div className="ec-hero-copy">
+          <p className="ec-eyebrow mb-3">Signature Parfum</p>
+          <h1 className="ec-display ec-h1 mb-4">Elegance that lingers.</h1>
+          <p className="speakable-intro ec-body mb-6 max-w-sm">A distinctive gender-neutral parfum. Crafted in London.</p>
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Link href="/shop" className="ec-btn">Discover the parfum</Link>
+            <Link href="/about" className="ec-link">Our Story</Link>
           </div>
         </div>
       </section>
@@ -190,233 +143,92 @@ export default function HomePage() {
       {/* Black Friday Week: directly under the hero, only while the sale is on (server clock) */}
       <BlackFridaySection active={promoActive} />
 
-      {/* Captivating Fragrance */}
-      <section className="py-28 bg-[#FBF4E3]">
-        <div className="max-w-6xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-
-          {/* Own bottle on dark luxury background — no third-party branding */}
-          <div
-            className="relative aspect-[4/5] overflow-hidden"
-            style={{ background: 'linear-gradient(160deg, #1C0E02 0%, #2A1500 55%, #130900 100%)' }}
-          >
-            {/* Radial gold glow behind bottle */}
-            <div
-              className="absolute inset-0"
-              style={{ background: 'radial-gradient(ellipse 75% 55% at 50% 62%, rgba(201,146,14,0.22), transparent)' }}
-            />
-            {/* Bottle image */}
-            <div className="relative z-10 h-full flex items-center justify-center py-10 px-12">
-              <div className="relative w-full h-full">
-                <Image
-                  src="/images/bottle.png"
-                  alt="Ethereal Charm Parfum"
-                  fill
-                  className="object-contain drop-shadow-2xl"
-                />
-              </div>
-            </div>
-            {/* Gold border */}
-            <div className="absolute inset-0 border border-[#C9920E]/25 pointer-events-none" />
+      {/* Shop */}
+      <section className="ec-section">
+        <div className="ec-wrap">
+          <div className="text-center flex flex-col items-center mb-10 md:mb-16">
+            <p className="ec-eyebrow mb-4">The Collection</p>
+            <h2 className="ec-display ec-h2">The signature parfum</h2>
+            <span className="ec-rule" aria-hidden="true" />
           </div>
-
-          <div>
-            <p className="text-[#C9920E] tracking-[0.3em] uppercase text-xs mb-6 font-light" style={{ fontFamily: 'var(--font-sans)' }}>
-              Irresistible Aromas
-            </p>
-            <h2 className="text-4xl md:text-5xl font-light text-[#2C1A06] leading-tight mb-6" style={{ fontFamily: 'var(--font-display)' }}>
-              Captivating<br />Fragrance
-            </h2>
-            <p className="text-[#2C1A06]/60 leading-relaxed mb-10 text-sm" style={{ fontFamily: 'var(--font-sans)', textAlign: 'justify' }}>
-              Immerse yourself in a symphony of alluring notes, masterfully crafted to elevate the senses and leave a lasting impression. Each spray is an invitation to a world of refined luxury.
-            </p>
-            <Link
-              href="/shop"
-              className="inline-block border border-[#C9920E] text-[#C9920E] text-xs tracking-[0.2em] uppercase px-8 py-4 hover:bg-[#C9920E] hover:text-white transition-all duration-300"
-              style={{ fontFamily: 'var(--font-sans)' }}
-            >
-              Discover the Fragrance
-            </Link>
-          </div>
+          <ProductShowcase promoActive={promoActive} />
         </div>
       </section>
 
-      {/* Our Commitment */}
-      <section className="relative py-32 overflow-hidden bg-[#C8900A]">
-        <GoldParticles count={30} />
-        <div className="relative z-10 max-w-4xl mx-auto px-6 md:px-12 text-center">
-          <p className="text-[#F5DFA0]/80 tracking-[0.3em] uppercase text-xs mb-6 font-light" style={{ fontFamily: 'var(--font-sans)' }}>
-            Our Commitment
-          </p>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white leading-tight mb-8" style={{ fontFamily: 'var(--font-display)' }}>
-            Crafting Unforgettable<br />Experiences
-          </h2>
-          <p className="speakable-commitment text-white/65 leading-relaxed max-w-2xl mx-auto text-sm" style={{ fontFamily: 'var(--font-sans)', textAlign: 'justify' }}>
-            At Ethereal Charm, we prioritise the art of fragrance-making to deliver exceptional experiences. Our commitment lies in creating timeless and evocative scents that resonate with individuality and sophistication.
-          </p>
+      {/* Olfactory signature */}
+      <section className="ec-section" style={{ background: 'var(--champagne)' }}>
+        <div className="ec-wrap">
+          <OlfactorySignature />
         </div>
       </section>
 
-      {/* As Featured In */}
-      <section className="py-24 bg-[#F5E8C8]">
-        <div className="max-w-3xl mx-auto px-6 md:px-12 text-center">
-          <p className="text-[#C9920E] tracking-[0.3em] uppercase text-xs mb-4 font-light" style={{ fontFamily: 'var(--font-sans)' }}>
-            Media
-          </p>
-          <h2 className="text-4xl md:text-5xl font-light text-[#2C1A06] leading-tight mb-12" style={{ fontFamily: 'var(--font-display)' }}>
-            As Featured In
-          </h2>
-          <a
-            href="https://lamaisonculture.com/Article?slug=ankita-sharma-crafting-scent-story-and-modern-luxury"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group block p-8 md:p-10 bg-white/50 border border-[#C9920E]/25 hover:bg-white/70 transition-colors duration-300"
-          >
-            <div className="w-6 h-px bg-[#C9920E]/60 mx-auto mb-5" />
-            <p className="text-[#2C1A06]/45 text-[10px] md:text-xs tracking-widest uppercase mb-3" style={{ fontFamily: 'var(--font-sans)' }}>
-              La Maison Culture
-            </p>
-            <h3 className="text-xl md:text-3xl font-light text-[#2C1A06] leading-snug mb-3" style={{ fontFamily: 'var(--font-display)' }}>
-              Ankita Sharma: Crafting Scent, Story and Modern Luxury
-            </h3>
-            <time dateTime="2026-03-09" className="block text-[#2C1A06]/50 text-xs mb-6" style={{ fontFamily: 'var(--font-sans)' }}>
-              9 March 2026
-            </time>
-            <span
-              className="inline-flex items-center gap-3 text-[#C9920E] text-[10px] md:text-xs tracking-[0.2em] uppercase pb-1 border-b border-[#C9920E]/40"
-              style={{ fontFamily: 'var(--font-sans)' }}
-            >
-              Read the feature
-              <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
-            </span>
-          </a>
-          <Link
-            href="/media"
-            className="inline-block mt-8 text-[#2C1A06]/50 text-[10px] md:text-xs tracking-[0.2em] uppercase hover:text-[#C9920E] transition-colors"
-            style={{ fontFamily: 'var(--font-sans)' }}
-          >
-            Press enquiries →
-          </Link>
+      {/* Craftsmanship and London heritage */}
+      <section className="ec-dark grid md:grid-cols-2">
+        <div className="ec-drift relative min-h-[320px] md:min-h-[560px] overflow-hidden">
+          <Image src="/images/parfum-travertine.jpg" alt="Detail of the gold Ethereal Charm label: parfum, made in London" fill sizes="(min-width: 768px) 80vw, 160vw" className="object-cover" style={{ transform: 'scale(1.5)', transformOrigin: '50% 62%' }} />
         </div>
-      </section>
-
-      {/* Our Partners */}
-      <section className="py-28 bg-[#FBF4E3]">
-        <div className="max-w-6xl mx-auto px-6 md:px-12">
-          <p className="text-[#C9920E] tracking-[0.3em] uppercase text-xs mb-4 text-center font-light" style={{ fontFamily: 'var(--font-sans)' }}>
-            In Good Company
-          </p>
-          <h2 className="text-4xl md:text-5xl font-light text-[#2C1A06] leading-tight mb-16 text-center" style={{ fontFamily: 'var(--font-display)' }}>
-            Our Partners
-          </h2>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
-            {[
-              {
-                name: 'We Are Slam Society',
-                place: 'Sydney & the Sutherland Shire, Australia',
-                body: 'Ethereal Charm partners with We Are Slam Society, a sisterhood connecting women across Sydney and the Sutherland Shire through curated events and meaningful community.',
-                href: 'https://www.slamsociety.com.au/',
-                cta: 'Visit Slam Society',
-              },
-              {
-                name: 'The Big Market London',
-                place: 'London, United Kingdom',
-                body: 'Ethereal Charm partners with The Big Market London, a celebrated showcase of the capital’s finest independent makers and small businesses.',
-                href: 'https://www.instagram.com/thebigmarketlondon/',
-                cta: 'Follow The Big Market London',
-              },
-              {
-                name: 'The Lollipop Collective',
-                place: 'Sydney, Australia',
-                body: 'Ethereal Charm partners with The Lollipop Collective, a curated retail community bringing independent businesses together in beautifully presented collective stores and markets.',
-                href: 'https://www.instagram.com/lollipopcollectivemarkets/',
-                cta: 'Follow The Lollipop Collective',
-              },
-              {
-                name: 'Sydney Boutique Markets',
-                place: 'Rouse Hill, Sydney, Australia',
-                body: 'Ethereal Charm partners with Sydney Boutique Markets, a monthly pop-up market in Rouse Hill giving emerging designers and independent retailers a platform to reach shoppers.',
-                href: 'https://www.sydneyboutiquemarkets.com.au/',
-                cta: 'Visit Sydney Boutique Markets',
-              },
-            ].map(({ name, place, body, href, cta }) => (
-              <div key={name} className="flex flex-col p-4 md:p-10 bg-white/50 border border-[#C9920E]/25">
-                <div className="w-6 h-px bg-[#C9920E]/60 mb-3 md:mb-6" />
-                <h3 className="text-base md:text-2xl font-light text-[#2C1A06] mb-1 md:mb-2 leading-snug" style={{ fontFamily: 'var(--font-display)' }}>
-                  {name}
-                </h3>
-                <p className="text-[#2C1A06]/45 text-[9px] md:text-xs tracking-widest uppercase mb-2 md:mb-5" style={{ fontFamily: 'var(--font-sans)' }}>
-                  {place}
-                </p>
-                <p className="text-[#2C1A06]/65 text-[11px] md:text-sm leading-relaxed mb-3 md:mb-6" style={{ fontFamily: 'var(--font-sans)', textAlign: 'justify' }}>
-                  {body}
-                </p>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 md:gap-3 group text-[#C9920E] text-[9px] md:text-xs tracking-[0.15em] md:tracking-[0.2em] uppercase pb-1 border-b border-[#C9920E]/40 mt-auto self-start"
-                  style={{ fontFamily: 'var(--font-sans)' }}
-                >
-                  {cta}
-                  <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
-                </a>
-              </div>
+        <div className="px-6 py-14 md:px-16 md:py-24 flex flex-col justify-center items-start">
+          <p className="ec-eyebrow mb-3">Our Commitment</p>
+          <h2 className="ec-display ec-h2 mb-5">Crafted in London,<br />with intention.</h2>
+          <p className="speakable-commitment ec-body max-w-md">A high-concentration parfum, made with premium, carefully chosen ingredients for individuality and quiet, lasting presence.</p>
+          <ul className="mt-7 mb-8 w-full max-w-md border-t border-[#B49A60]/35">
+            {['Crafted in London', 'Gender-neutral', 'High-concentration parfum'].map((x) => (
+              <li key={x} className="ec-eyebrow py-3 border-b border-[#B49A60]/35">{x}</li>
             ))}
-          </div>
+          </ul>
+          <Link href="/about" className="ec-link">The story</Link>
         </div>
       </section>
 
-      {/* The Collection — dark premium */}
-      <section
-        className="py-24"
-        style={{ background: '#0F0904', borderTop: '1px solid rgba(201,146,14,0.12)' }}
-      >
-        <div className="max-w-6xl mx-auto px-6 md:px-12">
-          <p
-            className="text-[#C9920E] tracking-[0.3em] uppercase text-xs mb-10 text-center font-light"
-            style={{ fontFamily: 'var(--font-sans)' }}
-          >
-            The Collection
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[
-              { name: 'The Mini Ethereal Charm', size: '10 ml', productId: 'mini-ethereal-charm', href: '/shop/mini-ethereal-charm', badge: 'Perfect gift' },
-              { name: 'The Ethereal Charm', size: '25 ml', productId: 'ethereal-charm-25ml', href: '/shop/ethereal-charm-25ml', badge: 'Limited offer' },
-            ].map((p) => (
-              <Link
-                key={p.href}
-                href={p.href}
-                className="group relative p-8 flex items-center gap-6 transition-all duration-500"
-                style={{ background: 'rgba(201,146,14,0.04)', border: '1px solid rgba(201,146,14,0.18)' }}
-              >
-                <div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{ background: 'rgba(201,146,14,0.07)' }}
-                />
-                <div className="relative w-20 h-28 shrink-0">
-                  <Image src="/images/bottle.png" alt={p.name} fill className="object-contain" />
-                </div>
-                <div className="relative">
-                  {p.badge && (
-                    <span
-                      className="inline-block text-[10px] tracking-widest uppercase text-[#C9920E] border border-[#C9920E]/35 px-2 py-0.5 mb-3"
-                      style={{ fontFamily: 'var(--font-sans)' }}
-                    >
-                      {p.badge}
-                    </span>
-                  )}
-                  <p className="text-[#F5DFA0] text-xl font-light mb-1" style={{ fontFamily: 'var(--font-display)' }}>{p.name}</p>
-                  <p className="text-[#F5DFA0]/40 text-xs mb-3" style={{ fontFamily: 'var(--font-sans)' }}>{p.size} · Parfum</p>
-                  <div className="flex items-baseline gap-2">
-                    <PriceTag unit={unitPrice(products.find((x) => x.id === p.productId)!, promoActive)} size="md" />
-                  </div>
-                </div>
-                <span className="absolute right-6 top-1/2 -translate-y-1/2 text-[#C9920E]/40 group-hover:text-[#C9920E] transition-colors text-xl">→</span>
-              </Link>
+      {/* Media */}
+      <section className="ec-section">
+        <div className="ec-wrap">
+          <p className="ec-eyebrow mb-8">As featured in</p>
+          {PRESS.map((a) => (
+            <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className="group grid md:grid-cols-[1fr_2fr] gap-4 md:gap-12 py-8 border-t border-[#B49A60]/50">
+              <p className="ec-display" style={{ fontSize: '1.9rem', fontStyle: 'italic' }}>{a.outlet}</p>
+              <div>
+                <h2 className="ec-display ec-h2">{a.title}</h2>
+                <time dateTime={a.date} className="ec-eyebrow block mt-4 mb-5">{a.shown}</time>
+                <span className="ec-link">Read the feature</span>
+              </div>
+            </a>
+          ))}
+          <div className="border-t border-[#B49A60]/50 pt-6"><Link href="/media" className="ec-link">Press enquiries</Link></div>
+        </div>
+      </section>
+
+      {/* Partners */}
+      <section className="ec-section" style={{ background: '#EFE8D8' }}>
+        <div className="ec-wrap">
+          <p className="ec-eyebrow mb-3">London · Australia</p>
+          <h2 className="ec-display ec-h2 mb-8 md:mb-12">Our Partners</h2>
+          <ul className="grid md:grid-cols-2 md:gap-x-16">
+            {PARTNERS.map((p) => (
+              <li key={p.name} className="py-6 border-t border-[#B49A60]/50">
+                <h3 className="ec-display ec-h3">{p.name}</h3>
+                <p className="ec-eyebrow mt-1 mb-2">{p.place}</p>
+                <p className="ec-body mb-3">{p.body}</p>
+                <a href={p.href} target="_blank" rel="noopener noreferrer" className="ec-link">{p.cta} {p.name}</a>
+              </li>
             ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Founder */}
+      <section className="ec-section ec-dark">
+        <div className="ec-wrap">
+          <div className="max-w-3xl">
+            <p className="ec-eyebrow mb-6">A message from the founder</p>
+            <blockquote className="ec-display italic" style={{ fontSize: 'clamp(1.6rem, 3.4vw, 2.5rem)', lineHeight: 1.4 }}>
+              &ldquo;Ethereal Charm was born from a Kiwi&apos;s love affair with London. The craft, the precision, the refusal to settle. Every bottle is made here, with intention.&rdquo;
+            </blockquote>
+            <p className="ec-eyebrow mt-6 mb-6">Ankita Sharma, Founder</p>
+            <Link href="/about" className="ec-link">Read our story</Link>
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }

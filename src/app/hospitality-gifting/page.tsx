@@ -2,15 +2,15 @@
 
 import { useEffect, useState } from 'react'
 
-const DARK = '#0D0804'
-const GOLD = '#C9920E'
-const CREAM = '#F5DFA0'
+const DARK = '#F7F3E9'
+const GOLD = '#79664C'
+const CREAM = '#302219'
 
 const labelStyle: React.CSSProperties = {
   display: 'block',
   fontFamily: 'var(--font-sans)',
-  fontSize: '9px',
-  color: 'rgba(245,223,160,0.4)',
+  fontSize: '11px',
+  color: 'rgba(48,34,25,0.78)',
   letterSpacing: '0.25em',
   textTransform: 'uppercase',
   marginBottom: '8px',
@@ -18,8 +18,8 @@ const labelStyle: React.CSSProperties = {
 
 const fieldStyle: React.CSSProperties = {
   width: '100%',
-  background: 'rgba(201,146,14,0.04)',
-  border: '1px solid rgba(201,146,14,0.2)',
+  background: 'rgba(180,154,96,0.04)',
+  border: '1px solid rgba(180,154,96,0.3)',
   color: CREAM,
   fontFamily: 'var(--font-sans)',
   fontSize: '13px',
@@ -30,8 +30,8 @@ const fieldStyle: React.CSSProperties = {
 
 function focusHandlers() {
   return {
-    onFocus: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => (e.currentTarget.style.borderColor = 'rgba(201,146,14,0.55)'),
-    onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => (e.currentTarget.style.borderColor = 'rgba(201,146,14,0.2)'),
+    onFocus: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => (e.currentTarget.style.borderColor = 'rgba(180,154,96,0.83)'),
+    onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => (e.currentTarget.style.borderColor = 'rgba(180,154,96,0.3)'),
   }
 }
 
@@ -102,38 +102,37 @@ export default function HospitalityGiftingPage() {
       {/* ── HERO ───────────────────────────────────────────────────── */}
       <section
         className="relative flex items-center justify-center overflow-hidden"
-        style={{ background: 'radial-gradient(ellipse 130% 100% at 50% 0%, #2A1500 0%, #0D0804 65%)', padding: '140px 24px 96px', textAlign: 'center' }}
+        style={{ background: 'radial-gradient(ellipse 130% 100% at 50% 0%, #EFE8D8 0%, #F7F3E9 65%)', padding: '140px 24px 96px', textAlign: 'center' }}
       >
-        <div className="gold-shimmer-overlay" />
-        <div className="absolute top-28 left-8 md:left-16" style={{ width: 28, height: 28, borderTop: '1px solid rgba(201,146,14,0.3)', borderLeft: '1px solid rgba(201,146,14,0.3)' }} />
-        <div className="absolute top-28 right-8 md:right-16" style={{ width: 28, height: 28, borderTop: '1px solid rgba(201,146,14,0.3)', borderRight: '1px solid rgba(201,146,14,0.3)' }} />
+        <div className="absolute top-28 left-8 md:left-16" style={{ width: 28, height: 28, borderTop: '1px solid rgba(180,154,96,0.45)', borderLeft: '1px solid rgba(180,154,96,0.45)' }} />
+        <div className="absolute top-28 right-8 md:right-16" style={{ width: 28, height: 28, borderTop: '1px solid rgba(180,154,96,0.45)', borderRight: '1px solid rgba(180,154,96,0.45)' }} />
 
         <div className="relative z-10 max-w-2xl mx-auto">
-          <p className="reveal" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD, letterSpacing: '0.35em', textTransform: 'uppercase', marginBottom: '20px' }}>
+          <p className="reveal" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD, letterSpacing: '0.35em', textTransform: 'uppercase', marginBottom: '20px' }}>
             Hotels, Spas &amp; Corporate Gifting
           </p>
           <h1 className="reveal" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(36px, 6vw, 64px)', fontWeight: 300, color: CREAM, lineHeight: 1.1, marginBottom: '24px', transitionDelay: '0.1s' }}>
             A Memorable<br />Fragrance Experience
           </h1>
-          <p className="reveal" style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'rgba(245,223,160,0.6)', lineHeight: 1.75, maxWidth: '440px', margin: '0 auto 40px', transitionDelay: '0.2s' }}>
+          <p className="reveal" style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'rgba(48,34,25,0.78)', lineHeight: 1.75, maxWidth: '440px', margin: '0 auto 40px', transitionDelay: '0.2s' }}>
             Elevate guest stays, client relationships and special moments with Ethereal Charm.
           </p>
           <a
             href="#enquire"
             className="reveal inline-block transition-all duration-300"
-            style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#0D0804', background: GOLD, padding: '16px 40px', transitionDelay: '0.3s' }}
+            style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#F7F3E9', background: GOLD, padding: '16px 40px', transitionDelay: '0.3s' }}
           >
             Explore a Trial
           </a>
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0" style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(201,146,14,0.3) 40%, rgba(201,146,14,0.3) 60%, transparent)' }} />
+        <div className="absolute bottom-0 left-0 right-0" style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(180,154,96,0.45) 40%, rgba(180,154,96,0.45) 60%, transparent)' }} />
       </section>
 
       {/* ── A. HOSPITALITY OPPORTUNITIES ──────────────────────────── */}
-      <section style={{ background: 'linear-gradient(180deg, #0D0804 0%, #160C04 60%, #0D0804 100%)', padding: '100px 0' }}>
+      <section style={{ background: 'linear-gradient(180deg, #F7F3E9 0%, #EFE8D8 60%, #F7F3E9 100%)', padding: '100px 0' }}>
         <div className="max-w-6xl mx-auto px-6 md:px-12">
-          <p className="reveal tracking-[0.35em] uppercase font-light mb-4 text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD }}>
+          <p className="reveal tracking-[0.35em] uppercase font-light mb-4 text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD }}>
             For Guests
           </p>
           <h2 className="reveal font-light text-center mb-16" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 44px)', color: CREAM, transitionDelay: '0.1s' }}>
@@ -144,9 +143,9 @@ export default function HospitalityGiftingPage() {
               <div
                 key={title}
                 className="reveal"
-                style={{ background: 'rgba(201,146,14,0.04)', border: '1px solid rgba(201,146,14,0.15)', padding: '24px 16px', textAlign: 'center', transitionDelay: `${i * 0.06}s` }}
+                style={{ background: 'rgba(180,154,96,0.04)', border: '1px solid rgba(180,154,96,0.22)', padding: '24px 16px', textAlign: 'center', transitionDelay: `${i * 0.06}s` }}
               >
-                <div style={{ width: 20, height: 1, background: 'rgba(201,146,14,0.5)', margin: '0 auto 14px' }} />
+                <div style={{ width: 20, height: 1, background: 'rgba(180,154,96,0.75)', margin: '0 auto 14px' }} />
                 <p className="font-light" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(14px, 2vw, 17px)', color: CREAM, lineHeight: 1.35 }}>
                   {title}
                 </p>
@@ -157,9 +156,9 @@ export default function HospitalityGiftingPage() {
       </section>
 
       {/* ── B. CORPORATE GIFTING ──────────────────────────────────── */}
-      <section style={{ background: '#100904', borderTop: '1px solid rgba(201,146,14,0.12)', borderBottom: '1px solid rgba(201,146,14,0.12)', padding: '100px 0' }}>
+      <section style={{ background: '#EFE8D8', borderTop: '1px solid rgba(180,154,96,0.18)', borderBottom: '1px solid rgba(180,154,96,0.18)', padding: '100px 0' }}>
         <div className="max-w-6xl mx-auto px-6 md:px-12">
-          <p className="reveal tracking-[0.35em] uppercase font-light mb-4 text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD }}>
+          <p className="reveal tracking-[0.35em] uppercase font-light mb-4 text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD }}>
             For Clients &amp; Teams
           </p>
           <h2 className="reveal font-light text-center mb-16" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 44px)', color: CREAM, transitionDelay: '0.1s' }}>
@@ -170,9 +169,9 @@ export default function HospitalityGiftingPage() {
               <div
                 key={title}
                 className="reveal"
-                style={{ background: 'rgba(201,146,14,0.04)', border: '1px solid rgba(201,146,14,0.15)', padding: '24px 16px', textAlign: 'center', transitionDelay: `${i * 0.06}s` }}
+                style={{ background: 'rgba(180,154,96,0.04)', border: '1px solid rgba(180,154,96,0.22)', padding: '24px 16px', textAlign: 'center', transitionDelay: `${i * 0.06}s` }}
               >
-                <div style={{ width: 20, height: 1, background: 'rgba(201,146,14,0.5)', margin: '0 auto 14px' }} />
+                <div style={{ width: 20, height: 1, background: 'rgba(180,154,96,0.75)', margin: '0 auto 14px' }} />
                 <p className="font-light" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(14px, 2vw, 17px)', color: CREAM, lineHeight: 1.35 }}>
                   {title}
                 </p>
@@ -184,19 +183,18 @@ export default function HospitalityGiftingPage() {
 
       {/* ── C. START WITH A TRIAL ─────────────────────────────────── */}
       <section className="relative overflow-hidden" style={{ padding: '110px 24px' }}>
-        <div className="gold-shimmer-overlay" />
         <div className="relative z-10 max-w-2xl mx-auto text-center">
           <div className="reveal flex items-center justify-center gap-4 mb-10">
-            <div style={{ height: '1px', width: 48, background: 'rgba(201,146,14,0.45)' }} />
+            <div style={{ height: '1px', width: 48, background: 'rgba(180,154,96,0.68)' }} />
             <div style={{ width: 5, height: 5, borderRadius: '50%', background: GOLD, opacity: 0.7 }} />
-            <div style={{ height: '1px', width: 48, background: 'rgba(201,146,14,0.45)' }} />
+            <div style={{ height: '1px', width: 48, background: 'rgba(180,154,96,0.68)' }} />
           </div>
-          <p className="reveal tracking-[0.3em] uppercase font-light mb-8" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD, transitionDelay: '0.1s' }}>
+          <p className="reveal tracking-[0.3em] uppercase font-light mb-8" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD, transitionDelay: '0.1s' }}>
             Start With a Trial
           </p>
           <blockquote
             className="reveal font-light italic leading-relaxed"
-            style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(20px, 3vw, 32px)', color: 'rgba(245,223,160,0.92)', lineHeight: 1.55, transitionDelay: '0.2s' }}
+            style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(20px, 3vw, 32px)', color: 'rgba(48,34,25,0.92)', lineHeight: 1.55, transitionDelay: '0.2s' }}
           >
             &ldquo;Begin with a carefully selected trial quantity, gather feedback and explore a wider rollout only when the experience is right for your guests or clients.&rdquo;
           </blockquote>
@@ -207,12 +205,12 @@ export default function HospitalityGiftingPage() {
       <section style={{ padding: '0 24px 100px' }}>
         <div
           className="reveal max-w-3xl mx-auto p-8 md:p-10"
-          style={{ background: 'rgba(201,146,14,0.04)', border: '1px solid rgba(201,146,14,0.15)', borderLeft: '2px solid rgba(201,146,14,0.5)' }}
+          style={{ background: 'rgba(180,154,96,0.04)', border: '1px solid rgba(180,154,96,0.22)', borderLeft: '2px solid rgba(180,154,96,0.75)' }}
         >
-          <p className="tracking-[0.25em] uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '9px', color: 'rgba(245,223,160,0.38)' }}>
+          <p className="tracking-[0.25em] uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: 'rgba(48,34,25,0.78)' }}>
             Commercial Model
           </p>
-          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '24px', color: 'rgba(245,223,160,0.55)' }}>
+          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '24px', color: 'rgba(48,34,25,0.78)' }}>
             Partnerships may operate through wholesale pricing, an agreed retail margin, commission-based sales or bespoke gifting arrangements depending on the opportunity.
           </p>
         </div>
@@ -221,23 +219,23 @@ export default function HospitalityGiftingPage() {
       {/* ── E. ENQUIRY FORM ────────────────────────────────────────── */}
       <section id="enquire" style={{ padding: '0 24px 120px', scrollMarginTop: '80px' }}>
         <div className="max-w-xl mx-auto">
-          <p className="reveal tracking-[0.35em] uppercase font-light mb-4 text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD }}>
+          <p className="reveal tracking-[0.35em] uppercase font-light mb-4 text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD }}>
             Enquire
           </p>
           <h2 className="reveal font-light text-center mb-12" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 44px)', color: CREAM, transitionDelay: '0.1s' }}>
             Explore a Trial
           </h2>
 
-          <div className="reveal" style={{ border: '1px solid rgba(201,146,14,0.15)', padding: '40px', background: 'rgba(201,146,14,0.02)' }}>
+          <div className="reveal" style={{ border: '1px solid rgba(180,154,96,0.22)', padding: '40px', background: 'rgba(180,154,96,0.02)' }}>
             {sent ? (
               <div style={{ textAlign: 'center', padding: '24px 0' }}>
-                <div style={{ width: 48, height: 48, borderRadius: '50%', border: '1px solid rgba(201,146,14,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px' }}>
+                <div style={{ width: 48, height: 48, borderRadius: '50%', border: '1px solid rgba(180,154,96,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px' }}>
                   <span style={{ color: GOLD, fontSize: '20px' }}>✓</span>
                 </div>
                 <p style={{ fontFamily: 'var(--font-display)', fontSize: '22px', color: CREAM, fontWeight: 300, marginBottom: '12px' }}>
                   Enquiry received
                 </p>
-                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(245,223,160,0.55)', lineHeight: 1.7 }}>
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(48,34,25,0.78)', lineHeight: 1.7 }}>
                   Thank you for your interest. We will be in touch to discuss a trial suited to your guests or clients.
                 </p>
               </div>
@@ -299,9 +297,9 @@ export default function HospitalityGiftingPage() {
                 <button
                   type="submit"
                   disabled={sending}
-                  style={{ width: '100%', padding: '16px', background: 'rgba(201,146,14,0.08)', border: '1px solid rgba(201,146,14,0.4)', color: GOLD, fontFamily: 'var(--font-sans)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', cursor: sending ? 'not-allowed' : 'pointer', opacity: sending ? 0.5 : 1, transition: 'all 0.3s' }}
-                  onMouseEnter={e => { if (!sending) { e.currentTarget.style.background = 'rgba(201,146,14,0.18)'; e.currentTarget.style.borderColor = 'rgba(201,146,14,0.7)' } }}
-                  onMouseLeave={e => { e.currentTarget.style.background = 'rgba(201,146,14,0.08)'; e.currentTarget.style.borderColor = 'rgba(201,146,14,0.4)' }}
+                  style={{ width: '100%', padding: '16px', background: 'rgba(180,154,96,0.08)', border: '1px solid rgba(180,154,96,0.6)', color: GOLD, fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', cursor: sending ? 'not-allowed' : 'pointer', opacity: sending ? 0.5 : 1, transition: 'all 0.3s' }}
+                  onMouseEnter={e => { if (!sending) { e.currentTarget.style.background = 'rgba(180,154,96,0.27)'; e.currentTarget.style.borderColor = 'rgba(180,154,96,1)' } }}
+                  onMouseLeave={e => { e.currentTarget.style.background = 'rgba(180,154,96,0.08)'; e.currentTarget.style.borderColor = 'rgba(180,154,96,0.6)' }}
                 >
                   {sending ? 'Submitting...' : 'Send Enquiry'}
                 </button>

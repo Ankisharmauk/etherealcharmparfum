@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
-const GOLD = '#C9920E'
-const CREAM = '#F5DFA0'
+const GOLD = '#79664C'
+const CREAM = '#302219'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -21,7 +21,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
           fontWeight: 300,
           marginBottom: '16px',
           paddingBottom: '10px',
-          borderBottom: '1px solid rgba(201,146,14,0.18)',
+          borderBottom: '1px solid rgba(180,154,96,0.27)',
         }}
       >
         {title}
@@ -31,7 +31,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
           fontFamily: 'var(--font-sans)',
           fontSize: '14px',
           lineHeight: '26px',
-          color: 'rgba(245,223,160,0.65)',
+          color: 'rgba(48,34,25,0.78)',
         }}
       >
         {children}
@@ -59,24 +59,24 @@ function LI({ children }: { children: React.ReactNode }) {
 
 export default function PrivacyPage() {
   return (
-    <div style={{ background: '#0D0804', minHeight: '100vh' }}>
+    <div style={{ background: '#F7F3E9', minHeight: '100vh' }}>
 
       {/* Header */}
       <section
         style={{
-          background: 'radial-gradient(ellipse 120% 80% at 50% 0%, #2A1500 0%, #0D0804 70%)',
+          background: 'radial-gradient(ellipse 120% 80% at 50% 0%, #EFE8D8 0%, #F7F3E9 70%)',
           padding: '140px 0 72px',
           textAlign: 'center',
-          borderBottom: '1px solid rgba(201,146,14,0.12)',
+          borderBottom: '1px solid rgba(180,154,96,0.18)',
         }}
       >
-        <p className="tracking-[0.3em] uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD }}>
+        <p className="tracking-[0.3em] uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD }}>
           Legal
         </p>
         <h1 className="font-light" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(36px, 5vw, 60px)', color: CREAM }}>
           Privacy Policy
         </h1>
-        <p className="mt-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'rgba(245,223,160,0.38)', letterSpacing: '0.05em' }}>
+        <p className="mt-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'rgba(48,34,25,0.78)', letterSpacing: '0.05em' }}>
           Last updated: June 2026
         </p>
       </section>
@@ -207,10 +207,10 @@ export default function PrivacyPage() {
           </P>
         </Section>
 
-        <div className="mt-16 pt-8" style={{ borderTop: '1px solid rgba(201,146,14,0.12)' }}>
+        <div className="mt-16 pt-8" style={{ borderTop: '1px solid rgba(180,154,96,0.18)' }}>
           <Link
             href="/"
-            style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(245,223,160,0.4)' }}
+            style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(48,34,25,0.78)' }}
           >
             ← Back to Home
           </Link>

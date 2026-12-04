@@ -5,6 +5,7 @@ import { useCart } from '@/context/CartContext'
 import { usePromo } from '@/context/PromoContext'
 import { unitPrice } from '@/data/promotion'
 import PriceTag from '@/components/PriceTag'
+import OlfactorySignature from '@/components/OlfactorySignature'
 import LivePrice from '@/components/LivePrice'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -19,8 +20,8 @@ import {
   type SubscriptionMonths,
 } from '@/data/subscription'
 
-const GOLD = '#C9920E'
-const CREAM = '#F5DFA0'
+const GOLD = '#79664C'
+const CREAM = '#302219'
 
 export default function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params)
@@ -71,93 +72,35 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
   }
 
   return (
-    <div style={{ background: '#0D0804', minHeight: '100vh' }}>
-      <section className="pt-24">
-        <div className="max-w-6xl mx-auto px-6 md:px-12 py-16 grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+    <div style={{ background: 'var(--ivory)', minHeight: '100vh' }}>
+      <section className="pt-[60px] md:pt-[72px]">
+        <div className="max-w-6xl mx-auto md:px-12 md:py-14 grid grid-cols-1 md:grid-cols-2 md:gap-14 items-start">
 
-          {/* Image panel */}
-          <div
-            className="relative aspect-square flex items-center justify-center overflow-hidden"
-            style={{
-              background: 'linear-gradient(160deg, #1C0E02 0%, #2A1500 55%, #130900 100%)',
-              border: '1px solid rgba(201,146,14,0.18)',
-            }}
-          >
-            {/* Gold radial glow */}
-            <div
-              className="absolute inset-0"
-              style={{ background: 'radial-gradient(ellipse 65% 55% at 50% 62%, rgba(201,146,14,0.22), transparent)' }}
-            />
-            <div className="relative z-10 w-2/3 h-4/5">
-              <Image src={product.image} alt={product.name} fill className="object-contain" priority />
-            </div>
-            {product.badge && (
-              <span
-                className="absolute top-4 right-4 z-20 text-[10px] tracking-widest uppercase"
-                style={{ fontFamily: 'var(--font-sans)', color: GOLD, border: '1px solid rgba(201,146,14,0.4)', padding: '4px 12px', background: 'rgba(13,8,4,0.7)' }}
-              >
-                {product.badge}
-              </span>
-            )}
+          {/* Photograph */}
+          <div className="relative h-[52svh] min-h-[340px] md:h-auto md:aspect-[4/5] md:sticky md:top-[104px] overflow-hidden bg-[#E7D8B9]">
+            <Image src="/images/parfum-hero-wide.jpg" alt={`${product.name}, ${product.size}`} fill priority sizes="(min-width: 768px) 80vw, 170vw" className="object-cover" style={{ objectPosition: '50% 55%' }} />
+            {product.badge && <span className="ec-eyebrow absolute top-3 left-3 bg-[#F7F3E9]/90 px-3 py-1.5" style={{ color: '#302219', fontSize: 10 }}>{product.badge}</span>}
           </div>
 
           {/* Info */}
-          <div className="py-4">
-            <Link
-              href="/shop"
-              className="tracking-widest uppercase mb-8 inline-block transition-colors hover:opacity-70"
-              style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: 'rgba(245,223,160,0.4)', letterSpacing: '0.15em' }}
-            >
-              ← Back to Shop
-            </Link>
+          <div className="px-6 pt-6 pb-14 md:p-0">
+            <Link href="/shop" className="ec-eyebrow inline-block mb-5 py-1">← Back to Shop</Link>
+            <p className="ec-eyebrow mb-2">{product.size} Parfum</p>
+            <h1 className="ec-display ec-h2">{product.displayName}</h1>
+            <p className="ec-display italic mt-3" style={{ fontSize: '1.35rem', lineHeight: 1.45 }}>{product.line}</p>
+            <span className="ec-rule" aria-hidden="true" />
 
-            <p className="tracking-[0.3em] uppercase mb-3 font-light" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD }}>
-              {product.subtitle}
-            </p>
-            <h1 className="font-light leading-tight mb-6" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(32px, 4vw, 48px)', color: CREAM }}>
-              {product.name}
-            </h1>
-
-            <div className="flex items-baseline gap-4 mb-8">
-              <PriceTag unit={unit} size="lg" />
+            <div className="flex items-baseline gap-4 mb-6">
+              <PriceTag unit={unit} size="lg" tone="light" />
             </div>
-            {unit.onSale && (
-              <p className="-mt-5 mb-8" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(232,200,118,0.7)' }}>
-                Black Friday Week · Ends 30 November
-              </p>
-            )}
+            {unit.onSale && <p className="ec-eyebrow -mt-3 mb-6">Black Friday Week · Ends 30 November</p>}
 
-            <p className="leading-relaxed mb-10" style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'rgba(245,223,160,0.58)', textAlign: 'justify' }}>
-              {product.longDescription}
-            </p>
-
-            {/* Scent hint */}
-            <div
-              className="mb-10 p-6"
-              style={{ background: 'rgba(201,146,14,0.04)', border: '1px solid rgba(201,146,14,0.18)', borderLeft: '2px solid rgba(201,146,14,0.5)' }}
-            >
-              <p className="tracking-widest uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '9px', color: 'rgba(245,223,160,0.38)' }}>
-                The Scent
-              </p>
-              <p style={{ fontFamily: 'var(--font-display)', fontSize: '16px', color: CREAM, fontWeight: 300, lineHeight: 1.7, fontStyle: 'italic' }}>
-                &ldquo;Fresh and bright at first touch — a whisper of citrus that opens the senses. Beneath it, the warmth of oud: rare, distinctive, unmistakable. The rest is ours to keep.&rdquo;
-              </p>
-            </div>
-
-            {/* Details */}
-            <ul className="space-y-2 mb-10">
-              {product.details.map((detail) => (
-                <li key={detail} className="flex items-center gap-3" style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(245,223,160,0.52)' }}>
-                  <span style={{ width: 4, height: 4, borderRadius: '50%', background: GOLD, flexShrink: 0, display: 'inline-block' }} />
-                  {detail}
-                </li>
-              ))}
-            </ul>
+            <p className="ec-body mb-8">{product.longDescription}</p>
 
             {/* Purchase options */}
             <div className="grid grid-cols-2 gap-3 mb-6" role="radiogroup" aria-label="Purchase option">
               {([
-                { value: 'once', title: 'One-time purchase', price: <PriceTag unit={unit} size="md" /> },
+                { value: 'once', title: 'One-time purchase', price: <PriceTag unit={unit} size="md" tone="light" /> },
                 // During Black Friday Week the subscription keeps its usual 10% off the REGULAR price (its Stripe prices are not part of the sale), so the label says exactly that.
                 { value: 'subscribe', title: unit.onSale ? `Subscribe · ${SUBSCRIPTION_DISCOUNT_PERCENT}% off regular price` : `Subscribe and save ${SUBSCRIPTION_DISCOUNT_PERCENT}%`, price: `A$${subPrice.toFixed(2)}` },
               ] as const).map((opt) => {
@@ -171,11 +114,11 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
                     onClick={() => setMode(opt.value)}
                     className="text-left p-4 transition-all duration-300"
                     style={{
-                      background: active ? 'rgba(201,146,14,0.1)' : 'rgba(201,146,14,0.03)',
-                      border: `1px solid ${active ? GOLD : 'rgba(201,146,14,0.2)'}`,
+                      background: active ? '#EFE6D0' : '#FFFDF8',
+                      border: `1px solid ${active ? '#302219' : '#CDBB97'}`,
                     }}
                   >
-                    <span className="block" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: active ? GOLD : 'rgba(245,223,160,0.55)' }}>
+                    <span className="block" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: active ? '#302219' : '#79664C' }}>
                       {opt.title}
                     </span>
                     <span className="block mt-2" style={{ fontFamily: 'var(--font-display)', fontSize: '20px', color: CREAM }}>
@@ -187,29 +130,19 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
             </div>
 
             {mode === 'once' ? (
-              <button
-                onClick={handleAdd}
-                className="w-full py-4 flex items-center justify-center gap-3 text-xs tracking-[0.2em] uppercase font-medium transition-all duration-300"
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  background: added ? 'rgba(201,146,14,0.1)' : GOLD,
-                  color: added ? GOLD : '#0D0804',
-                  border: added ? `1px solid rgba(201,146,14,0.4)` : 'none',
-                }}
-              >
+              <button onClick={handleAdd} className="ec-btn w-full">
                 {added ? <><Check size={14} /> Added to Bag</> : <><ShoppingBag size={14} /> Add to Bag</>}
               </button>
             ) : (
               <div>
-                <label className="block mb-2" htmlFor="sub-frequency" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(245,223,160,0.45)' }}>
+                <label className="block mb-2" htmlFor="sub-frequency" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#79664C' }}>
                   Delivery frequency
                 </label>
                 <select
                   id="sub-frequency"
                   value={months}
                   onChange={(e) => setMonths(Number(e.target.value) as SubscriptionMonths)}
-                  className="w-full p-3 mb-5"
-                  style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', background: '#130900', color: CREAM, border: '1px solid rgba(201,146,14,0.3)' }}
+                  className="ec-field mb-5"
                 >
                   {SUBSCRIPTION_INTERVALS.map((i) => (
                     <option key={i.months} value={i.months}>{i.label}</option>
@@ -219,12 +152,12 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
                 {/* Subscription terms */}
                 <div
                   className="mb-5 p-5"
-                  style={{ background: 'rgba(201,146,14,0.04)', border: '1px solid rgba(201,146,14,0.18)' }}
+                  style={{ background: '#EFE8D8' }}
                 >
-                  <p className="tracking-widest uppercase mb-3" style={{ fontFamily: 'var(--font-sans)', fontSize: '9px', color: 'rgba(245,223,160,0.38)' }}>
+                  <p className="tracking-widest uppercase mb-3" style={{ fontFamily: 'var(--font-sans)', fontSize: '9px', color: '#79664C' }}>
                     Subscription terms
                   </p>
-                  <ul className="space-y-2" style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', lineHeight: '19px', color: 'rgba(245,223,160,0.6)' }}>
+                  <ul className="space-y-2" style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', lineHeight: '20px', color: '#4D3D2F' }}>
                     <li>
                       <strong style={{ color: CREAM, fontWeight: 400 }}>A${subPrice.toFixed(2)}</strong> per delivery, {interval.short}. That is {SUBSCRIPTION_DISCOUNT_PERCENT}% off the {unit.onSale ? `regular price (A$${product.price}). Black Friday Week prices apply to one-time purchases only` : 'one-time price'} of A${product.price}.
                     </li>
@@ -239,59 +172,44 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
                   </ul>
                 </div>
 
-                {subError && <p className="mb-4 text-center" style={{ color: '#E26B6B', fontSize: '12px' }}>{subError}</p>}
-                <button
-                  onClick={handleSubscribe}
-                  disabled={subLoading}
-                  className="w-full py-4 flex items-center justify-center gap-3 text-xs tracking-[0.2em] uppercase font-medium transition-all duration-300 disabled:opacity-50"
-                  style={{ fontFamily: 'var(--font-sans)', background: GOLD, color: '#0D0804' }}
-                >
+                {subError && <p className="mb-4 text-center" style={{ color: '#9B3022', fontSize: '12px' }}>{subError}</p>}
+                <button onClick={handleSubscribe} disabled={subLoading} className="ec-btn w-full">
                   {subLoading ? <><Loader2 size={14} className="animate-spin" /> Processing…</> : <>Subscribe · A${subPrice.toFixed(2)} {interval.short}</>}
                 </button>
               </div>
             )}
+
+            {/* Details */}
+            <ul className="mt-10 border-t border-[#B49A60]/50">
+              {product.details.map((detail) => (
+                <li key={detail} className="ec-body py-2.5 border-b border-[#B49A60]/50">{detail}</li>
+              ))}
+            </ul>
+
+            {/* The scent */}
+            <div className="mt-12">
+              <OlfactorySignature compact />
+            </div>
           </div>
         </div>
       </section>
 
       {/* Related */}
       {products.filter(p => p.id !== product.id).length > 0 && (
-        <section
-          style={{ borderTop: '1px solid rgba(201,146,14,0.1)', background: '#100904', padding: '80px 0 100px' }}
-        >
-          <div className="max-w-6xl mx-auto px-6 md:px-12">
-            <p className="tracking-widest uppercase mb-10 text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: 'rgba(245,223,160,0.38)' }}>
-              You may also like
-            </p>
+        <section style={{ background: '#EFE8D8' }} className="py-12 md:py-20">
+          <div className="ec-wrap">
+            <p className="ec-eyebrow mb-6">You may also like</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {products.filter(p => p.id !== product.id).map(p => (
-                <Link
-                  key={p.id}
-                  href={`/shop/${p.slug}`}
-                  className="group p-6 flex items-center gap-5 transition-all duration-300"
-                  style={{
-                    background: 'rgba(201,146,14,0.04)',
-                    border: '1px solid rgba(201,146,14,0.16)',
-                  }}
-                >
-                  <div
-                    className="relative shrink-0 flex items-center justify-center"
-                    style={{ width: 64, height: 80, background: 'rgba(42,21,0,0.6)' }}
-                  >
-                    <div className="relative w-full h-full">
-                      <Image src={p.image} alt={p.name} fill className="object-contain p-2" />
-                    </div>
+                <Link key={p.id} href={`/shop/${p.slug}`} className="flex items-center gap-5">
+                  <div className="relative shrink-0 overflow-hidden bg-[#E7D8B9]" style={{ width: 96, height: 120 }}>
+                    <Image src={p.image} alt={p.name} fill sizes="96px" className="object-cover" />
                   </div>
                   <div>
-                    <p className="font-light mb-1" style={{ fontFamily: 'var(--font-display)', fontSize: '18px', color: CREAM }}>{p.name}</p>
-                    <p><LivePrice product={p} size="sm" /></p>
+                    <p className="ec-display" style={{ fontSize: '1.35rem' }}>{p.displayName} · {p.size}</p>
+                    <p><LivePrice product={p} size="sm" tone="light" /></p>
+                    <span className="ec-link mt-2">{p.cta}</span>
                   </div>
-                  <span
-                    className="ml-auto group-hover:translate-x-1 transition-transform duration-300"
-                    style={{ color: 'rgba(201,146,14,0.4)', fontSize: '18px' }}
-                  >
-                    →
-                  </span>
                 </Link>
               ))}
             </div>

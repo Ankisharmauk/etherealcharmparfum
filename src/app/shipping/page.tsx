@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
-const GOLD = '#C9920E'
-const CREAM = '#F5DFA0'
+const GOLD = '#79664C'
+const CREAM = '#302219'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -21,7 +21,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
           fontWeight: 300,
           marginBottom: '16px',
           paddingBottom: '10px',
-          borderBottom: '1px solid rgba(201,146,14,0.18)',
+          borderBottom: '1px solid rgba(180,154,96,0.27)',
         }}
       >
         {title}
@@ -31,7 +31,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
           fontFamily: 'var(--font-sans)',
           fontSize: '14px',
           lineHeight: '26px',
-          color: 'rgba(245,223,160,0.65)',
+          color: 'rgba(48,34,25,0.78)',
         }}
       >
         {children}
@@ -62,9 +62,9 @@ function InfoBox({ children }: { children: React.ReactNode }) {
     <div
       className="my-6 p-6"
       style={{
-        background: 'rgba(201,146,14,0.05)',
-        border: '1px solid rgba(201,146,14,0.25)',
-        borderLeft: '3px solid rgba(201,146,14,0.6)',
+        background: 'rgba(180,154,96,0.05)',
+        border: '1px solid rgba(180,154,96,0.38)',
+        borderLeft: '3px solid rgba(180,154,96,0.9)',
       }}
     >
       {children}
@@ -74,24 +74,24 @@ function InfoBox({ children }: { children: React.ReactNode }) {
 
 export default function ShippingPage() {
   return (
-    <div style={{ background: '#0D0804', minHeight: '100vh' }}>
+    <div style={{ background: '#F7F3E9', minHeight: '100vh' }}>
 
       {/* Header */}
       <section
         style={{
-          background: 'radial-gradient(ellipse 120% 80% at 50% 0%, #2A1500 0%, #0D0804 70%)',
+          background: 'radial-gradient(ellipse 120% 80% at 50% 0%, #EFE8D8 0%, #F7F3E9 70%)',
           padding: '140px 0 72px',
           textAlign: 'center',
-          borderBottom: '1px solid rgba(201,146,14,0.12)',
+          borderBottom: '1px solid rgba(180,154,96,0.18)',
         }}
       >
-        <p className="tracking-[0.3em] uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD }}>
+        <p className="tracking-[0.3em] uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD }}>
           Orders
         </p>
         <h1 className="font-light" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(36px, 5vw, 60px)', color: CREAM }}>
           Shipping &amp; Returns
         </h1>
-        <p className="mt-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'rgba(245,223,160,0.38)', letterSpacing: '0.05em' }}>
+        <p className="mt-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'rgba(48,34,25,0.78)', letterSpacing: '0.05em' }}>
           Last updated: June 2026
         </p>
       </section>
@@ -113,7 +113,7 @@ export default function ShippingPage() {
             <p style={{ fontFamily: 'var(--font-display)', fontSize: '17px', color: CREAM, fontWeight: 300, marginBottom: '6px' }}>
               Standard Delivery — Australia
             </p>
-            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(245,223,160,0.6)' }}>
+            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(48,34,25,0.78)' }}>
               Estimated delivery: <strong style={{ color: CREAM }}>3–7 business days</strong> after dispatch, depending on your location.
             </p>
           </InfoBox>
@@ -130,7 +130,7 @@ export default function ShippingPage() {
             <p style={{ fontFamily: 'var(--font-display)', fontSize: '17px', color: CREAM, fontWeight: 300, marginBottom: '6px' }}>
               New Zealand Delivery
             </p>
-            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(245,223,160,0.6)' }}>
+            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(48,34,25,0.78)' }}>
               Estimated delivery: <strong style={{ color: CREAM }}>5–10 business days</strong> after dispatch.
             </p>
           </InfoBox>
@@ -144,7 +144,7 @@ export default function ShippingPage() {
             <p style={{ fontFamily: 'var(--font-display)', fontSize: '17px', color: CREAM, fontWeight: 300, marginBottom: '6px' }}>
               Rest of World
             </p>
-            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(245,223,160,0.6)' }}>
+            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(48,34,25,0.78)' }}>
               Estimated delivery: <strong style={{ color: CREAM }}>7–21 business days</strong> after dispatch, depending on destination.
             </p>
           </InfoBox>
@@ -161,7 +161,7 @@ export default function ShippingPage() {
             <p style={{ fontFamily: 'var(--font-display)', fontSize: '18px', color: CREAM, fontWeight: 300, marginBottom: '8px' }}>
               All sales are final.
             </p>
-            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '22px', color: 'rgba(245,223,160,0.65)' }}>
+            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '22px', color: 'rgba(48,34,25,0.78)' }}>
               We do not accept returns or offer refunds or exchanges on any orders, including unopened products. This policy exists because fragrance is a personal care product and we cannot guarantee the integrity of returned goods.
             </p>
           </InfoBox>
@@ -171,7 +171,7 @@ export default function ShippingPage() {
           <P>
             By placing an order, you acknowledge and agree that you have read and understood our no-refund policy.
           </P>
-          <p className="mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '26px', color: 'rgba(245,223,160,0.45)' }}>
+          <p className="mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '26px', color: 'rgba(48,34,25,0.78)' }}>
             Nothing in this policy excludes, restricts, or modifies any rights or remedies you may have under the Australian Consumer Law or any other applicable consumer protection legislation that cannot be excluded by agreement.
           </p>
         </Section>
@@ -217,10 +217,10 @@ export default function ShippingPage() {
           </P>
         </Section>
 
-        <div className="mt-16 pt-8" style={{ borderTop: '1px solid rgba(201,146,14,0.12)' }}>
+        <div className="mt-16 pt-8" style={{ borderTop: '1px solid rgba(180,154,96,0.18)' }}>
           <Link
             href="/"
-            style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(245,223,160,0.4)' }}
+            style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(48,34,25,0.78)' }}
           >
             ← Back to Home
           </Link>

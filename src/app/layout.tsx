@@ -64,9 +64,9 @@ export const metadata: Metadata = {
     locale: 'en_GB',
     images: [
       {
-        url: '/images/bottle.png',
-        width: 1200,
-        height: 630,
+        url: '/images/parfum-hero-wide.jpg',
+        width: 2110,
+        height: 1349,
         alt: 'Ethereal Charm — Luxury Gender-Neutral Parfum',
       },
     ],
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Ethereal Charm — Luxury Gender-Neutral Parfum Made in London',
     description: 'A high-concentration gender-neutral parfum handcrafted in London.',
-    images: ['/images/bottle.png'],
+    images: ['/images/parfum-hero-wide.jpg'],
   },
 }
 

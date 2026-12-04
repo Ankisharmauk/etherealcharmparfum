@@ -9,8 +9,8 @@ export async function generateStaticParams() {
 }
 
 const BASE_URL = 'https://www.theetherealcharm.com'
-const GOLD = '#C9920E'
-const CREAM = '#F5DFA0'
+const GOLD = '#79664C'
+const CREAM = '#302219'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
@@ -105,7 +105,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   } : null
 
   return (
-    <main style={{ background: '#0D0804', minHeight: '100vh' }}>
+    <main style={{ background: '#F7F3E9', minHeight: '100vh' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
@@ -113,9 +113,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {/* Hero image */}
       <div className="relative w-full overflow-hidden" style={{ height: 'clamp(260px, 40vw, 460px)', marginTop: 0 }}>
         <Image src={post.image} alt={post.title} fill className="object-cover" priority sizes="100vw" />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(13,8,4,0.2) 0%, rgba(13,8,4,0.75) 100%)' }} />
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(247,243,233,0.04) 0%, rgba(247,243,233,0.92) 100%)' }} />
         <div className="absolute bottom-0 left-0 right-0 pb-10 pt-24 px-6 md:px-12 max-w-4xl mx-auto w-full">
-          <p className="tracking-[0.3em] uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD }}>
+          <p className="tracking-[0.3em] uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD }}>
             {post.category} · {post.readTime}
           </p>
           <h1
@@ -137,14 +137,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <div className="max-w-4xl mx-auto px-6 md:px-12 pt-8 pb-2">
         <Link
           href="/blog"
-          style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.12em', color: 'rgba(245,223,160,0.45)', textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+          style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.12em', color: 'rgba(48,34,25,0.78)', textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
         >
           ← Back to Blog
         </Link>
       </div>
 
       {/* Meta row */}
-      <div className="max-w-4xl mx-auto px-6 md:px-12 py-6" style={{ borderBottom: '1px solid rgba(201,146,14,0.12)' }}>
+      <div className="max-w-4xl mx-auto px-6 md:px-12 py-6" style={{ borderBottom: '1px solid rgba(180,154,96,0.18)' }}>
         <div className="flex flex-wrap items-center gap-6">
           {[
             { label: 'Published', value: post.date },
@@ -153,7 +153,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             { label: 'Author', value: post.author },
           ].map(({ label, value }) => (
             <div key={label} className="flex flex-col gap-0.5">
-              <span style={{ fontFamily: 'var(--font-sans)', fontSize: '9px', color: 'rgba(245,223,160,0.35)', letterSpacing: '1px', textTransform: 'uppercase' }}>{label}</span>
+              <span style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: 'rgba(48,34,25,0.78)', letterSpacing: '1px', textTransform: 'uppercase' }}>{label}</span>
               <span style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: CREAM }}>{value}</span>
             </div>
           ))}
@@ -168,7 +168,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           style={{
             fontFamily: 'var(--font-display)',
             fontSize: 'clamp(17px, 2vw, 20px)',
-            color: 'rgba(245,223,160,0.8)',
+            color: 'rgba(48,34,25,0.8)',
             lineHeight: 1.65,
             fontStyle: 'italic',
             borderLeft: `2px solid ${GOLD}`,
@@ -197,8 +197,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 fontFamily: 'var(--font-sans)',
                 fontSize: '15px',
                 lineHeight: '28px',
-                color: 'rgba(245,223,160,0.65)',
-                textAlign: 'justify',
+                color: 'rgba(48,34,25,0.78)',
               }}
             >
               {section.body}
@@ -209,8 +208,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <div
                 className="my-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
                 style={{
-                  background: 'rgba(201,146,14,0.06)',
-                  border: '1px solid rgba(201,146,14,0.28)',
+                  background: 'rgba(180,154,96,0.06)',
+                  border: '1px solid rgba(180,154,96,0.42)',
                   borderRadius: '2px',
                   padding: '22px 24px',
                 }}
@@ -219,7 +218,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   <p style={{ color: CREAM, fontFamily: 'var(--font-display)', fontWeight: 300, fontSize: '17px', marginBottom: '4px' }}>
                     Experience Ethereal Charm
                   </p>
-                  <p style={{ color: 'rgba(245,223,160,0.5)', fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '20px' }}>
+                  <p style={{ color: 'rgba(48,34,25,0.78)', fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '20px' }}>
                     A high-concentration parfum crafted in London. Gender-neutral. Long-lasting.
                   </p>
                 </div>
@@ -228,10 +227,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   style={{
                     flexShrink: 0,
                     background: GOLD,
-                    color: '#0D0804',
+                    color: '#F7F3E9',
                     fontFamily: 'var(--font-sans)',
                     fontWeight: 600,
-                    fontSize: '10px',
+                    fontSize: '11px',
                     padding: '12px 24px',
                     textDecoration: 'none',
                     whiteSpace: 'nowrap',
@@ -247,7 +246,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         ))}
 
         {post.faq && post.faq.length > 0 && (
-          <div className="mt-4 pt-10" style={{ borderTop: '1px solid rgba(201,146,14,0.15)' }}>
+          <div className="mt-4 pt-10" style={{ borderTop: '1px solid rgba(180,154,96,0.22)' }}>
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
@@ -266,7 +265,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   <p style={{ fontFamily: 'var(--font-sans)', fontSize: '15px', color: CREAM, marginBottom: '6px', fontWeight: 500 }}>
                     {question}
                   </p>
-                  <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', lineHeight: '24px', color: 'rgba(245,223,160,0.6)' }}>
+                  <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', lineHeight: '24px', color: 'rgba(48,34,25,0.78)' }}>
                     {answer}
                   </p>
                 </div>
@@ -277,9 +276,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       </article>
 
       {/* Related posts */}
-      <section style={{ background: '#100904', borderTop: '1px solid rgba(201,146,14,0.1)', padding: '80px 0' }}>
+      <section style={{ background: '#EFE8D8', borderTop: '1px solid rgba(180,154,96,0.1)', padding: '80px 0' }}>
         <div className="max-w-4xl mx-auto px-6 md:px-12">
-          <p className="tracking-[0.35em] uppercase font-light mb-10" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD }}>
+          <p className="tracking-[0.35em] uppercase font-light mb-10" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD }}>
             More from the Edit
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -288,14 +287,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 key={p.slug}
                 href={`/blog/${p.slug}`}
                 className="group flex flex-col overflow-hidden"
-                style={{ background: 'rgba(201,146,14,0.04)', border: '1px solid rgba(201,146,14,0.13)' }}
+                style={{ background: 'rgba(180,154,96,0.04)', border: '1px solid rgba(180,154,96,0.2)' }}
               >
                 <div className="relative overflow-hidden" style={{ height: 160 }}>
                   <Image src={p.image} alt={p.title} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="33vw" />
-                  <div className="absolute inset-0" style={{ background: 'rgba(13,8,4,0.25)' }} />
+                  <div className="absolute inset-0" style={{ background: 'rgba(247,243,233,0.04)' }} />
                 </div>
                 <div className="p-4 flex flex-col gap-2">
-                  <span style={{ fontFamily: 'var(--font-sans)', fontSize: '9px', color: GOLD, letterSpacing: '1px', textTransform: 'uppercase' }}>{p.category}</span>
+                  <span style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD, letterSpacing: '1px', textTransform: 'uppercase' }}>{p.category}</span>
                   <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '15px', color: CREAM, fontWeight: 300, lineHeight: 1.35 }}>{p.title}</h3>
                 </div>
               </Link>

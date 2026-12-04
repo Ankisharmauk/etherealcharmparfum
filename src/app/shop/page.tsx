@@ -1,9 +1,6 @@
-import { products } from '@/data/products'
-import Link from 'next/link'
-import Image from 'next/image'
 import type { Metadata } from 'next'
-import PriceTag from '@/components/PriceTag'
-import { isPromoActive, unitPrice } from '@/data/promotion'
+import ProductShowcase from '@/components/ProductShowcase'
+import { isPromoActive } from '@/data/promotion'
 
 // Rendered per request so the Black Friday Week prices follow the server clock (src/data/promotion.ts).
 export const dynamic = 'force-dynamic'
@@ -19,112 +16,30 @@ export const metadata: Metadata = {
     description: 'Choose from the 10ml Mini or the 25ml signature bottle. Gender-neutral, long-lasting, crafted in London.',
     url: `${BASE_URL}/shop`,
     type: 'website',
-    images: [{ url: '/images/bottle.png', width: 1200, height: 630, alt: 'Ethereal Charm Parfum Collection' }],
+    images: [{ url: '/images/parfum-hero-wide.jpg', width: 2110, height: 1349, alt: 'Ethereal Charm Parfum Collection' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Shop Ethereal Charm — Luxury Parfum Collection',
     description: 'Gender-neutral, long-lasting parfum crafted in London. 10ml and 25ml available.',
-    images: ['/images/bottle.png'],
+    images: ['/images/parfum-hero-wide.jpg'],
   },
 }
-
-const GOLD = '#C9920E'
-const CREAM = '#F5DFA0'
 
 export default function ShopPage() {
   const promoActive = isPromoActive(new Date())
   return (
-    <>
-      {/* Page header */}
-      <section
-        style={{
-          background: 'radial-gradient(ellipse 130% 80% at 50% 0%, #2A1500 0%, #0D0804 70%)',
-          paddingTop: '144px',
-          paddingBottom: '72px',
-          textAlign: 'center',
-          borderBottom: '1px solid rgba(201,146,14,0.12)',
-        }}
-      >
-        <p className="tracking-[0.3em] uppercase font-light mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD }}>
-          The Collection
-        </p>
-        <h1 className="font-light" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(42px, 6vw, 72px)', color: CREAM }}>
-          Shop
-        </h1>
+    <div style={{ background: 'var(--ivory)' }}>
+      <section className="ec-wrap pt-[100px] md:pt-[144px] text-center flex flex-col items-center">
+        <p className="ec-eyebrow mb-4">The Collection</p>
+        <h1 className="ec-display ec-h2">Shop the parfum</h1>
+        <span className="ec-rule" aria-hidden="true" />
+        <p className="ec-body" style={{ textAlign: 'center' }}>Gender-neutral. High-concentration. Crafted in London.</p>
       </section>
 
-      {/* Product grid */}
-      <section style={{ background: '#0D0804', padding: '80px 0 120px' }}>
-        <div className="max-w-6xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-8">
-          {products.map((product) => (
-            <Link
-              key={product.id}
-              href={`/shop/${product.slug}`}
-              className="group overflow-hidden transition-all duration-500"
-              style={{
-                background: 'rgba(201,146,14,0.04)',
-                border: '1px solid rgba(201,146,14,0.16)',
-              }}
-            >
-              {/* Image panel */}
-              <div
-                className="relative flex items-center justify-center overflow-hidden"
-                style={{
-                  height: '288px',
-                  background: 'linear-gradient(160deg, #1C0E02 0%, #2A1500 55%, #130900 100%)',
-                }}
-              >
-                {/* Gold glow */}
-                <div
-                  className="absolute inset-0"
-                  style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 60%, rgba(201,146,14,0.2), transparent)' }}
-                />
-                <div className="relative z-10 w-40 h-56">
-                  <Image src={product.image} alt={product.name} fill className="object-contain drop-shadow-2xl" />
-                </div>
-                {product.badge && (
-                  <span
-                    className="absolute top-4 right-4 z-20 text-[10px] tracking-widest uppercase"
-                    style={{ fontFamily: 'var(--font-sans)', color: GOLD, border: '1px solid rgba(201,146,14,0.4)', padding: '4px 12px', background: 'rgba(13,8,4,0.7)' }}
-                  >
-                    {product.badge}
-                  </span>
-                )}
-                {/* Hover overlay */}
-                <div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{ background: 'rgba(201,146,14,0.06)' }}
-                />
-              </div>
-
-              {/* Info */}
-              <div className="p-8" style={{ borderTop: '1px solid rgba(201,146,14,0.1)' }}>
-                <p className="tracking-widest uppercase mb-2" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: 'rgba(245,223,160,0.38)' }}>
-                  {product.subtitle}
-                </p>
-                <h2 className="font-light mb-3" style={{ fontFamily: 'var(--font-display)', fontSize: '26px', color: CREAM }}>
-                  {product.name}
-                </h2>
-                <p className="leading-relaxed mb-6" style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(245,223,160,0.5)', textAlign: 'justify' }}>
-                  {product.description}
-                </p>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-baseline gap-3">
-                    <PriceTag unit={unitPrice(product, promoActive)} size="md" />
-                  </div>
-                  <span
-                    className="tracking-widest uppercase group-hover:translate-x-1 transition-transform duration-300"
-                    style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD }}
-                  >
-                    View →
-                  </span>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
+      <section className="ec-wrap pt-10 pb-16 md:pt-14 md:pb-28">
+        <ProductShowcase promoActive={promoActive} headingLevel="h2" />
       </section>
-    </>
+    </div>
   )
 }

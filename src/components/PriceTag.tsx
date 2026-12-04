@@ -4,8 +4,9 @@ import type { UnitPrice } from '@/data/promotion'
 // Not on sale: the single regular price, exactly as before. On sale: the verified regular price crossed out, the Black Friday price prominent, and a quiet "Save N%" label.
 // The regular price and the percentage only ever appear when src/data/promotion.ts has verified them.
 
-const GOLD = '#C9920E'
-const CHAMPAGNE = '#E8C876'
+const GOLD = '#79664C'
+const CHAMPAGNE = '#E7D8B9'
+const ESPRESSO = '#302219'
 
 const fmt = (n: number, decimals: boolean) => (decimals ? n.toFixed(2) : String(n))
 
@@ -23,12 +24,12 @@ export default function PriceTag({
 }) {
   const main = { sm: 15, md: 22, lg: 32 }[size]
   const was = { sm: 12, md: 14, lg: 18 }[size]
-  const priceColor = tone === 'dark' ? (unit.onSale ? CHAMPAGNE : GOLD) : GOLD
-  const wasColor = tone === 'dark' ? 'rgba(245,223,160,0.42)' : 'rgba(44,26,6,0.4)'
+  const priceColor = tone === 'dark' ? CHAMPAGNE : ESPRESSO
+  const wasColor = tone === 'dark' ? 'rgba(231,216,185,0.7)' : GOLD
 
   if (!unit.onSale) {
     return (
-      <span style={{ fontFamily: 'var(--font-display)', fontSize: main, color: GOLD }}>
+      <span style={{ fontFamily: 'var(--font-display)', fontSize: main, color: priceColor }}>
         A${fmt(unit.price, decimals)}
       </span>
     )
@@ -38,7 +39,7 @@ export default function PriceTag({
     <span className="inline-flex flex-wrap items-baseline" style={{ gap: size === 'sm' ? '6px 8px' : '6px 12px' }}>
       <s
         aria-label={`Regular price A$${fmt(unit.regularPrice ?? 0, decimals)}`}
-        style={{ fontFamily: 'var(--font-display)', fontSize: was, color: wasColor, textDecorationColor: 'rgba(201,146,14,0.6)' }}
+        style={{ fontFamily: 'var(--font-display)', fontSize: was, color: wasColor, textDecorationColor: 'rgba(180,154,96,0.8)' }}
       >
         A${fmt(unit.regularPrice ?? 0, decimals)}
       </s>
@@ -52,8 +53,8 @@ export default function PriceTag({
             fontFamily: 'var(--font-sans)',
             fontSize: size === 'sm' ? 9 : 10,
             letterSpacing: '0.16em',
-            color: tone === 'dark' ? CHAMPAGNE : '#7A4800',
-            border: `1px solid ${tone === 'dark' ? 'rgba(232,200,118,0.45)' : 'rgba(122,72,0,0.4)'}`,
+            color: tone === 'dark' ? CHAMPAGNE : '#5E4C36',
+            border: `1px solid ${tone === 'dark' ? 'rgba(231,216,185,0.5)' : 'rgba(121,102,76,0.5)'}`,
             padding: '2px 8px',
             whiteSpace: 'nowrap',
           }}

@@ -123,7 +123,7 @@ async function main() {
 
   // ── 7. The page wiring ───────────────────────────────────────────────────────────
   const home = read('src/app/page.tsx')
-  ok(/<BlackFridaySection active=\{promoActive\} \/>/.test(home) && home.indexOf('<BlackFridaySection') > home.indexOf('</section>') && home.indexOf('<BlackFridaySection') < home.indexOf('Captivating Fragrance */}'), 'the Black Friday section sits directly under the hero, before the existing sections')
+  ok(/<BlackFridaySection active=\{promoActive\} \/>/.test(home) && home.indexOf('<BlackFridaySection') > home.indexOf('</section>') && home.indexOf('<BlackFridaySection') < home.indexOf('{/* Shop */}'), 'the Black Friday section sits directly under the hero, before the existing sections')
   ok(/export const dynamic = 'force-dynamic'/.test(home) && /export const dynamic = 'force-dynamic'/.test(read('src/app/layout.tsx')) && /export const dynamic = 'force-dynamic'/.test(read('src/app/shop/page.tsx')), 'pages render per request, so prices follow the server clock')
   const section = read('src/components/BlackFridaySection.tsx')
   ok(/if \(!active\) return null/.test(section) && /SHOP BLACK FRIDAY|Shop Black Friday/i.test(section) && /Your Signature Scent, /.test(section) && /Discover your next signature scent\. Limited-time offers on Ethereal Charm parfum\./.test(section), 'the section has the approved headline, text and CTA and disappears when the sale is not active')

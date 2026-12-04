@@ -2,15 +2,15 @@
 
 import { useEffect, useState } from 'react'
 
-const DARK = '#0D0804'
-const GOLD = '#C9920E'
-const CREAM = '#F5DFA0'
+const DARK = '#F7F3E9'
+const GOLD = '#79664C'
+const CREAM = '#302219'
 
 const labelStyle: React.CSSProperties = {
   display: 'block',
   fontFamily: 'var(--font-sans)',
-  fontSize: '9px',
-  color: 'rgba(245,223,160,0.4)',
+  fontSize: '11px',
+  color: 'rgba(48,34,25,0.78)',
   letterSpacing: '0.25em',
   textTransform: 'uppercase',
   marginBottom: '8px',
@@ -18,8 +18,8 @@ const labelStyle: React.CSSProperties = {
 
 const fieldStyle: React.CSSProperties = {
   width: '100%',
-  background: 'rgba(201,146,14,0.04)',
-  border: '1px solid rgba(201,146,14,0.2)',
+  background: 'rgba(180,154,96,0.04)',
+  border: '1px solid rgba(180,154,96,0.3)',
   color: CREAM,
   fontFamily: 'var(--font-sans)',
   fontSize: '13px',
@@ -30,8 +30,8 @@ const fieldStyle: React.CSSProperties = {
 
 function focusHandlers() {
   return {
-    onFocus: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => (e.currentTarget.style.borderColor = 'rgba(201,146,14,0.55)'),
-    onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => (e.currentTarget.style.borderColor = 'rgba(201,146,14,0.2)'),
+    onFocus: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => (e.currentTarget.style.borderColor = 'rgba(180,154,96,0.83)'),
+    onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => (e.currentTarget.style.borderColor = 'rgba(180,154,96,0.3)'),
   }
 }
 
@@ -112,38 +112,37 @@ export default function CreatorsPage() {
       {/* ── HERO ───────────────────────────────────────────────────── */}
       <section
         className="relative flex items-center justify-center overflow-hidden"
-        style={{ background: 'radial-gradient(ellipse 130% 100% at 50% 0%, #2A1500 0%, #0D0804 65%)', padding: '140px 24px 96px', textAlign: 'center' }}
+        style={{ background: 'radial-gradient(ellipse 130% 100% at 50% 0%, #EFE8D8 0%, #F7F3E9 65%)', padding: '140px 24px 96px', textAlign: 'center' }}
       >
-        <div className="gold-shimmer-overlay" />
-        <div className="absolute top-28 left-8 md:left-16" style={{ width: 28, height: 28, borderTop: '1px solid rgba(201,146,14,0.3)', borderLeft: '1px solid rgba(201,146,14,0.3)' }} />
-        <div className="absolute top-28 right-8 md:right-16" style={{ width: 28, height: 28, borderTop: '1px solid rgba(201,146,14,0.3)', borderRight: '1px solid rgba(201,146,14,0.3)' }} />
+        <div className="absolute top-28 left-8 md:left-16" style={{ width: 28, height: 28, borderTop: '1px solid rgba(180,154,96,0.45)', borderLeft: '1px solid rgba(180,154,96,0.45)' }} />
+        <div className="absolute top-28 right-8 md:right-16" style={{ width: 28, height: 28, borderTop: '1px solid rgba(180,154,96,0.45)', borderRight: '1px solid rgba(180,154,96,0.45)' }} />
 
         <div className="relative z-10 max-w-2xl mx-auto">
-          <p className="reveal" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD, letterSpacing: '0.35em', textTransform: 'uppercase', marginBottom: '20px' }}>
+          <p className="reveal" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD, letterSpacing: '0.35em', textTransform: 'uppercase', marginBottom: '20px' }}>
             Creators &amp; Rewards
           </p>
           <h1 className="reveal" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(36px, 6vw, 64px)', fontWeight: 300, color: CREAM, lineHeight: 1.1, marginBottom: '24px', transitionDelay: '0.1s' }}>
             Share the Scent.<br />Earn Rewards.
           </h1>
-          <p className="reveal" style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'rgba(245,223,160,0.6)', lineHeight: 1.75, maxWidth: '440px', margin: '0 auto 40px', transitionDelay: '0.2s' }}>
+          <p className="reveal" style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'rgba(48,34,25,0.78)', lineHeight: 1.75, maxWidth: '440px', margin: '0 auto 40px', transitionDelay: '0.2s' }}>
             Review Ethereal Charm, create content or refer someone you know — and receive rewards when your contribution helps the brand grow.
           </p>
           <a
             href="#apply"
             className="reveal inline-block transition-all duration-300"
-            style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#0D0804', background: GOLD, padding: '16px 40px', transitionDelay: '0.3s' }}
+            style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#F7F3E9', background: GOLD, padding: '16px 40px', transitionDelay: '0.3s' }}
           >
             Join the Program
           </a>
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0" style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(201,146,14,0.3) 40%, rgba(201,146,14,0.3) 60%, transparent)' }} />
+        <div className="absolute bottom-0 left-0 right-0" style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(180,154,96,0.45) 40%, rgba(180,154,96,0.45) 60%, transparent)' }} />
       </section>
 
       {/* ── A. WAYS TO PARTICIPATE ────────────────────────────────── */}
-      <section style={{ background: 'linear-gradient(180deg, #0D0804 0%, #160C04 60%, #0D0804 100%)', padding: '100px 0' }}>
+      <section style={{ background: 'linear-gradient(180deg, #F7F3E9 0%, #EFE8D8 60%, #F7F3E9 100%)', padding: '100px 0' }}>
         <div className="max-w-6xl mx-auto px-6 md:px-12">
-          <p className="reveal tracking-[0.35em] uppercase font-light mb-4 text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD }}>
+          <p className="reveal tracking-[0.35em] uppercase font-light mb-4 text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD }}>
             Get Involved
           </p>
           <h2 className="reveal font-light text-center mb-16" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 44px)', color: CREAM, transitionDelay: '0.1s' }}>
@@ -154,13 +153,13 @@ export default function CreatorsPage() {
               <div
                 key={title}
                 className="reveal"
-                style={{ background: 'rgba(201,146,14,0.04)', border: '1px solid rgba(201,146,14,0.15)', padding: '20px 16px', transitionDelay: `${i * 0.08}s` }}
+                style={{ background: 'rgba(180,154,96,0.04)', border: '1px solid rgba(180,154,96,0.22)', padding: '20px 16px', transitionDelay: `${i * 0.08}s` }}
               >
-                <div style={{ width: 20, height: 1, background: 'rgba(201,146,14,0.5)', marginBottom: 14 }} />
+                <div style={{ width: 20, height: 1, background: 'rgba(180,154,96,0.75)', marginBottom: 14 }} />
                 <h3 className="font-light mb-2" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(15px, 2vw, 19px)', color: CREAM, lineHeight: 1.3 }}>
                   {title}
                 </h3>
-                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', lineHeight: '20px', color: 'rgba(245,223,160,0.55)' }}>
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', lineHeight: '20px', color: 'rgba(48,34,25,0.78)' }}>
                   {body}
                 </p>
               </div>
@@ -170,9 +169,9 @@ export default function CreatorsPage() {
       </section>
 
       {/* ── B. HOW REWARDS WORK ───────────────────────────────────── */}
-      <section style={{ background: '#100904', borderTop: '1px solid rgba(201,146,14,0.12)', borderBottom: '1px solid rgba(201,146,14,0.12)', padding: '100px 0' }}>
+      <section style={{ background: '#EFE8D8', borderTop: '1px solid rgba(180,154,96,0.18)', borderBottom: '1px solid rgba(180,154,96,0.18)', padding: '100px 0' }}>
         <div className="max-w-6xl mx-auto px-6 md:px-12">
-          <p className="reveal tracking-[0.35em] uppercase font-light mb-16 text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD }}>
+          <p className="reveal tracking-[0.35em] uppercase font-light mb-16 text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD }}>
             How Rewards Work
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -180,16 +179,16 @@ export default function CreatorsPage() {
               <div
                 key={num}
                 className="reveal"
-                style={{ background: 'rgba(201,146,14,0.04)', border: '1px solid rgba(201,146,14,0.15)', padding: '40px 32px', position: 'relative', overflow: 'hidden', transitionDelay: `${i * 0.12}s` }}
+                style={{ background: 'rgba(180,154,96,0.04)', border: '1px solid rgba(180,154,96,0.22)', padding: '40px 32px', position: 'relative', overflow: 'hidden', transitionDelay: `${i * 0.12}s` }}
               >
-                <p className="absolute top-4 right-6 select-none pointer-events-none" style={{ fontFamily: 'var(--font-display)', fontSize: '64px', color: 'rgba(201,146,14,0.07)', fontWeight: 300, lineHeight: 1 }}>
+                <p className="absolute top-4 right-6 select-none pointer-events-none" style={{ fontFamily: 'var(--font-display)', fontSize: '64px', color: 'rgba(180,154,96,0.07)', fontWeight: 300, lineHeight: 1 }}>
                   {num}
                 </p>
-                <div style={{ width: 24, height: 1, background: 'rgba(201,146,14,0.5)', marginBottom: 24 }} />
+                <div style={{ width: 24, height: 1, background: 'rgba(180,154,96,0.75)', marginBottom: 24 }} />
                 <h3 className="font-light mb-4" style={{ fontFamily: 'var(--font-display)', fontSize: '22px', color: CREAM, lineHeight: 1.25 }}>
                   {title}
                 </h3>
-                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '22px', color: 'rgba(245,223,160,0.5)' }}>
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '22px', color: 'rgba(48,34,25,0.78)' }}>
                   {body}
                 </p>
               </div>
@@ -201,7 +200,7 @@ export default function CreatorsPage() {
       {/* ── C. REWARDS ────────────────────────────────────────────── */}
       <section style={{ padding: '100px 0' }}>
         <div className="max-w-3xl mx-auto px-6 md:px-12">
-          <p className="reveal tracking-[0.35em] uppercase font-light mb-4 text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD }}>
+          <p className="reveal tracking-[0.35em] uppercase font-light mb-4 text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD }}>
             What You Can Earn
           </p>
           <h2 className="reveal font-light text-center mb-12" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 44px)', color: CREAM, transitionDelay: '0.1s' }}>
@@ -209,13 +208,13 @@ export default function CreatorsPage() {
           </h2>
           <div className="reveal space-y-3 mb-10">
             {REWARDS.map((item) => (
-              <div key={item} className="flex items-center gap-4 px-6 py-4" style={{ background: 'rgba(201,146,14,0.03)', border: '1px solid rgba(201,146,14,0.12)' }}>
+              <div key={item} className="flex items-center gap-4 px-6 py-4" style={{ background: 'rgba(180,154,96,0.03)', border: '1px solid rgba(180,154,96,0.18)' }}>
                 <div style={{ width: 5, height: 5, borderRadius: '50%', background: GOLD, flexShrink: 0 }} />
-                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(245,223,160,0.75)' }}>{item}</p>
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(48,34,25,0.78)' }}>{item}</p>
               </div>
             ))}
           </div>
-          <p className="reveal text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', lineHeight: '22px', color: 'rgba(245,223,160,0.4)', fontStyle: 'italic' }}>
+          <p className="reveal text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', lineHeight: '22px', color: 'rgba(48,34,25,0.78)', fontStyle: 'italic' }}>
             Rewards, commission rates and eligibility may vary by campaign and will be confirmed before participation.
           </p>
         </div>
@@ -225,15 +224,15 @@ export default function CreatorsPage() {
       <section style={{ padding: '0 24px 100px' }}>
         <div
           className="reveal max-w-3xl mx-auto p-8 md:p-10"
-          style={{ background: 'rgba(201,146,14,0.04)', border: '1px solid rgba(201,146,14,0.15)', borderLeft: '2px solid rgba(201,146,14,0.5)' }}
+          style={{ background: 'rgba(180,154,96,0.04)', border: '1px solid rgba(180,154,96,0.22)', borderLeft: '2px solid rgba(180,154,96,0.75)' }}
         >
-          <p className="tracking-[0.25em] uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '9px', color: 'rgba(245,223,160,0.38)' }}>
+          <p className="tracking-[0.25em] uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: 'rgba(48,34,25,0.78)' }}>
             A Note for Camera-Shy Creators
           </p>
           <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(18px, 2.5vw, 24px)', color: CREAM, fontWeight: 300, lineHeight: 1.5, marginBottom: '12px' }}>
             No camera confidence required.
           </p>
-          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '24px', color: 'rgba(245,223,160,0.55)' }}>
+          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '24px', color: 'rgba(48,34,25,0.78)' }}>
             Participants may create faceless content using product shots, hands, voiceovers, text overlays, unboxings and fragrance storytelling.
           </p>
         </div>
@@ -242,23 +241,23 @@ export default function CreatorsPage() {
       {/* ── E. APPLICATION FORM ───────────────────────────────────── */}
       <section id="apply" style={{ padding: '0 24px 120px', scrollMarginTop: '80px' }}>
         <div className="max-w-xl mx-auto">
-          <p className="reveal tracking-[0.35em] uppercase font-light mb-4 text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD }}>
+          <p className="reveal tracking-[0.35em] uppercase font-light mb-4 text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD }}>
             Apply
           </p>
           <h2 className="reveal font-light text-center mb-12" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 44px)', color: CREAM, transitionDelay: '0.1s' }}>
             Join the Program
           </h2>
 
-          <div className="reveal" style={{ border: '1px solid rgba(201,146,14,0.15)', padding: '40px', background: 'rgba(201,146,14,0.02)' }}>
+          <div className="reveal" style={{ border: '1px solid rgba(180,154,96,0.22)', padding: '40px', background: 'rgba(180,154,96,0.02)' }}>
             {sent ? (
               <div style={{ textAlign: 'center', padding: '24px 0' }}>
-                <div style={{ width: 48, height: 48, borderRadius: '50%', border: '1px solid rgba(201,146,14,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px' }}>
+                <div style={{ width: 48, height: 48, borderRadius: '50%', border: '1px solid rgba(180,154,96,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px' }}>
                   <span style={{ color: GOLD, fontSize: '20px' }}>✓</span>
                 </div>
                 <p style={{ fontFamily: 'var(--font-display)', fontSize: '22px', color: CREAM, fontWeight: 300, marginBottom: '12px' }}>
                   Application received
                 </p>
-                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(245,223,160,0.55)', lineHeight: 1.7 }}>
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(48,34,25,0.78)', lineHeight: 1.7 }}>
                   Thank you for your interest in the Ethereal Charm program. We review applications by hand and will be in touch soon.
                 </p>
               </div>
@@ -301,7 +300,7 @@ export default function CreatorsPage() {
                           required
                           style={{ accentColor: GOLD }}
                         />
-                        <span style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(245,223,160,0.7)' }}>{opt}</span>
+                        <span style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(48,34,25,0.78)' }}>{opt}</span>
                       </label>
                     ))}
                   </div>
@@ -312,7 +311,7 @@ export default function CreatorsPage() {
                 </div>
                 <label className="flex items-start gap-3" style={{ cursor: 'pointer' }}>
                   <input type="checkbox" required checked={consent} onChange={e => setConsent(e.target.checked)} style={{ accentColor: GOLD, marginTop: '3px' }} />
-                  <span style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', lineHeight: '20px', color: 'rgba(245,223,160,0.55)' }}>
+                  <span style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', lineHeight: '20px', color: 'rgba(48,34,25,0.78)' }}>
                     I consent to Ethereal Charm contacting me about this application and the Creators &amp; Rewards program.
                   </span>
                 </label>
@@ -320,9 +319,9 @@ export default function CreatorsPage() {
                 <button
                   type="submit"
                   disabled={sending || !consent}
-                  style={{ width: '100%', padding: '16px', background: 'rgba(201,146,14,0.08)', border: '1px solid rgba(201,146,14,0.4)', color: GOLD, fontFamily: 'var(--font-sans)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', cursor: sending || !consent ? 'not-allowed' : 'pointer', opacity: sending || !consent ? 0.5 : 1, transition: 'all 0.3s' }}
-                  onMouseEnter={e => { if (!sending && consent) { e.currentTarget.style.background = 'rgba(201,146,14,0.18)'; e.currentTarget.style.borderColor = 'rgba(201,146,14,0.7)' } }}
-                  onMouseLeave={e => { e.currentTarget.style.background = 'rgba(201,146,14,0.08)'; e.currentTarget.style.borderColor = 'rgba(201,146,14,0.4)' }}
+                  style={{ width: '100%', padding: '16px', background: 'rgba(180,154,96,0.08)', border: '1px solid rgba(180,154,96,0.6)', color: GOLD, fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', cursor: sending || !consent ? 'not-allowed' : 'pointer', opacity: sending || !consent ? 0.5 : 1, transition: 'all 0.3s' }}
+                  onMouseEnter={e => { if (!sending && consent) { e.currentTarget.style.background = 'rgba(180,154,96,0.27)'; e.currentTarget.style.borderColor = 'rgba(180,154,96,1)' } }}
+                  onMouseLeave={e => { e.currentTarget.style.background = 'rgba(180,154,96,0.08)'; e.currentTarget.style.borderColor = 'rgba(180,154,96,0.6)' }}
                 >
                   {sending ? 'Submitting...' : 'Submit Application'}
                 </button>

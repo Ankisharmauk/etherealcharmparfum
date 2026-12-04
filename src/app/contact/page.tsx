@@ -3,9 +3,9 @@
 import { useState } from 'react'
 import Link from 'next/link'
 
-const DARK = '#0D0804'
-const GOLD = '#C9920E'
-const CREAM = '#F5DFA0'
+const DARK = '#F7F3E9'
+const GOLD = '#79664C'
+const CREAM = '#302219'
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({ first: '', last: '', email: '', message: '' })
@@ -38,19 +38,18 @@ export default function ContactPage() {
       <section
         className="relative flex items-center justify-center overflow-hidden"
         style={{
-          background: 'radial-gradient(ellipse 130% 100% at 50% 0%, #2A1500 0%, #0D0804 65%)',
+          background: 'radial-gradient(ellipse 130% 100% at 50% 0%, #EFE8D8 0%, #F7F3E9 65%)',
           padding: '140px 24px 80px',
           textAlign: 'center',
         }}
       >
-        <div className="gold-shimmer-overlay" />
 
         {/* Corner brackets */}
-        <div className="absolute top-28 left-8 md:left-16" style={{ width: 28, height: 28, borderTop: '1px solid rgba(201,146,14,0.3)', borderLeft: '1px solid rgba(201,146,14,0.3)' }} />
-        <div className="absolute top-28 right-8 md:right-16" style={{ width: 28, height: 28, borderTop: '1px solid rgba(201,146,14,0.3)', borderRight: '1px solid rgba(201,146,14,0.3)' }} />
+        <div className="absolute top-28 left-8 md:left-16" style={{ width: 28, height: 28, borderTop: '1px solid rgba(180,154,96,0.45)', borderLeft: '1px solid rgba(180,154,96,0.45)' }} />
+        <div className="absolute top-28 right-8 md:right-16" style={{ width: 28, height: 28, borderTop: '1px solid rgba(180,154,96,0.45)', borderRight: '1px solid rgba(180,154,96,0.45)' }} />
 
         <div className="relative z-10 max-w-xl mx-auto">
-          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD, letterSpacing: '0.35em', textTransform: 'uppercase', marginBottom: '20px' }}>
+          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD, letterSpacing: '0.35em', textTransform: 'uppercase', marginBottom: '20px' }}>
             Get in Touch
           </p>
           <h1
@@ -58,12 +57,12 @@ export default function ContactPage() {
           >
             Contact Us
           </h1>
-          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'rgba(245,223,160,0.55)', lineHeight: 1.75, maxWidth: '380px', margin: '0 auto' }}>
+          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'rgba(48,34,25,0.78)', lineHeight: 1.75, maxWidth: '380px', margin: '0 auto' }}>
             We would love to hear from you. Whether you have a question about a fragrance, an order, or simply want to say hello — reach out below.
           </p>
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0" style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(201,146,14,0.3) 40%, rgba(201,146,14,0.3) 60%, transparent)' }} />
+        <div className="absolute bottom-0 left-0 right-0" style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(180,154,96,0.45) 40%, rgba(180,154,96,0.45) 60%, transparent)' }} />
       </section>
 
       {/* ── FORM + INFO ────────────────────────────────────────────── */}
@@ -72,7 +71,7 @@ export default function ContactPage() {
 
           {/* Left — contact info */}
           <div>
-            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '10px', color: GOLD, letterSpacing: '0.3em', textTransform: 'uppercase', marginBottom: '24px' }}>
+            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD, letterSpacing: '0.3em', textTransform: 'uppercase', marginBottom: '24px' }}>
               Reach Us Directly
             </p>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(26px, 3.5vw, 40px)', fontWeight: 300, color: CREAM, lineHeight: 1.2, marginBottom: '32px' }}>
@@ -81,7 +80,7 @@ export default function ContactPage() {
 
             <div className="space-y-8">
               <div>
-                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '9px', color: 'rgba(245,223,160,0.38)', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '8px' }}>
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: 'rgba(48,34,25,0.78)', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '8px' }}>
                   Email
                 </p>
                 <a
@@ -93,35 +92,35 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '9px', color: 'rgba(245,223,160,0.38)', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '8px' }}>
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: 'rgba(48,34,25,0.78)', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '8px' }}>
                   Response Time
                 </p>
-                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(245,223,160,0.6)', lineHeight: 1.7 }}>
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(48,34,25,0.78)', lineHeight: 1.7 }}>
                   We aim to respond within 1 to 2 business days.
                 </p>
               </div>
 
               <div>
-                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '9px', color: 'rgba(245,223,160,0.38)', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '8px' }}>
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: 'rgba(48,34,25,0.78)', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '8px' }}>
                   For Media Enquiries
                 </p>
-                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(245,223,160,0.6)', lineHeight: 1.7 }}>
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(48,34,25,0.78)', lineHeight: 1.7 }}>
                   Press, editorial, and partnership requests —{' '}
                   <Link href="/media" style={{ color: GOLD, textDecoration: 'none' }}>visit our media page</Link>.
                 </p>
               </div>
 
               <div>
-                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '9px', color: 'rgba(245,223,160,0.38)', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '8px' }}>
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: 'rgba(48,34,25,0.78)', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '8px' }}>
                   Follow Us
                 </p>
                 <div style={{ display: 'flex', gap: '16px' }}>
                   <a href="https://www.instagram.com/etherealcharmofficial" target="_blank" rel="noopener noreferrer"
-                    style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'rgba(245,223,160,0.55)', textDecoration: 'none', letterSpacing: '0.05em' }}>
+                    style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'rgba(48,34,25,0.78)', textDecoration: 'none', letterSpacing: '0.05em' }}>
                     Instagram
                   </a>
                   <a href="https://www.tiktok.com/@etherealcharmperfume" target="_blank" rel="noopener noreferrer"
-                    style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'rgba(245,223,160,0.55)', textDecoration: 'none', letterSpacing: '0.05em' }}>
+                    style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'rgba(48,34,25,0.78)', textDecoration: 'none', letterSpacing: '0.05em' }}>
                     TikTok
                   </a>
                 </div>
@@ -129,20 +128,20 @@ export default function ContactPage() {
             </div>
 
             {/* Decorative divider */}
-            <div style={{ marginTop: '48px', height: '1px', background: 'linear-gradient(90deg, rgba(201,146,14,0.3), transparent)' }} />
+            <div style={{ marginTop: '48px', height: '1px', background: 'linear-gradient(90deg, rgba(180,154,96,0.45), transparent)' }} />
           </div>
 
           {/* Right — form */}
-          <div style={{ border: '1px solid rgba(201,146,14,0.15)', padding: '40px', background: 'rgba(201,146,14,0.02)' }}>
+          <div style={{ border: '1px solid rgba(180,154,96,0.22)', padding: '40px', background: 'rgba(180,154,96,0.02)' }}>
             {sent ? (
               <div style={{ textAlign: 'center', padding: '40px 0' }}>
-                <div style={{ width: 48, height: 48, borderRadius: '50%', border: '1px solid rgba(201,146,14,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px' }}>
+                <div style={{ width: 48, height: 48, borderRadius: '50%', border: '1px solid rgba(180,154,96,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px' }}>
                   <span style={{ color: GOLD, fontSize: '20px' }}>✓</span>
                 </div>
                 <p style={{ fontFamily: 'var(--font-display)', fontSize: '22px', color: CREAM, fontWeight: 300, marginBottom: '12px' }}>
                   Message received
                 </p>
-                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(245,223,160,0.55)', lineHeight: 1.7 }}>
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(48,34,25,0.78)', lineHeight: 1.7 }}>
                   Thank you for reaching out. We will be in touch within 1 to 2 business days.
                 </p>
               </div>
@@ -154,23 +153,23 @@ export default function ContactPage() {
                     { key: 'last', label: 'Last Name' },
                   ].map(({ key, label }) => (
                     <div key={key}>
-                      <label style={{ display: 'block', fontFamily: 'var(--font-sans)', fontSize: '9px', color: 'rgba(245,223,160,0.4)', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '8px' }}>
+                      <label style={{ display: 'block', fontFamily: 'var(--font-sans)', fontSize: '11px', color: 'rgba(48,34,25,0.78)', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '8px' }}>
                         {label}
                       </label>
                       <input
                         type="text"
                         value={formData[key as keyof typeof formData]}
                         onChange={e => setFormData(d => ({ ...d, [key]: e.target.value }))}
-                        style={{ width: '100%', background: 'rgba(201,146,14,0.04)', border: '1px solid rgba(201,146,14,0.2)', color: CREAM, fontFamily: 'var(--font-sans)', fontSize: '13px', padding: '12px 16px', outline: 'none', boxSizing: 'border-box' }}
-                        onFocus={e => (e.currentTarget.style.borderColor = 'rgba(201,146,14,0.55)')}
-                        onBlur={e => (e.currentTarget.style.borderColor = 'rgba(201,146,14,0.2)')}
+                        style={{ width: '100%', background: 'rgba(180,154,96,0.04)', border: '1px solid rgba(180,154,96,0.3)', color: CREAM, fontFamily: 'var(--font-sans)', fontSize: '13px', padding: '12px 16px', outline: 'none', boxSizing: 'border-box' }}
+                        onFocus={e => (e.currentTarget.style.borderColor = 'rgba(180,154,96,0.83)')}
+                        onBlur={e => (e.currentTarget.style.borderColor = 'rgba(180,154,96,0.3)')}
                       />
                     </div>
                   ))}
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontFamily: 'var(--font-sans)', fontSize: '9px', color: 'rgba(245,223,160,0.4)', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '8px' }}>
+                  <label style={{ display: 'block', fontFamily: 'var(--font-sans)', fontSize: '11px', color: 'rgba(48,34,25,0.78)', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '8px' }}>
                     Email
                   </label>
                   <input
@@ -178,14 +177,14 @@ export default function ContactPage() {
                     required
                     value={formData.email}
                     onChange={e => setFormData(d => ({ ...d, email: e.target.value }))}
-                    style={{ width: '100%', background: 'rgba(201,146,14,0.04)', border: '1px solid rgba(201,146,14,0.2)', color: CREAM, fontFamily: 'var(--font-sans)', fontSize: '13px', padding: '12px 16px', outline: 'none', boxSizing: 'border-box' }}
-                    onFocus={e => (e.currentTarget.style.borderColor = 'rgba(201,146,14,0.55)')}
-                    onBlur={e => (e.currentTarget.style.borderColor = 'rgba(201,146,14,0.2)')}
+                    style={{ width: '100%', background: 'rgba(180,154,96,0.04)', border: '1px solid rgba(180,154,96,0.3)', color: CREAM, fontFamily: 'var(--font-sans)', fontSize: '13px', padding: '12px 16px', outline: 'none', boxSizing: 'border-box' }}
+                    onFocus={e => (e.currentTarget.style.borderColor = 'rgba(180,154,96,0.83)')}
+                    onBlur={e => (e.currentTarget.style.borderColor = 'rgba(180,154,96,0.3)')}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontFamily: 'var(--font-sans)', fontSize: '9px', color: 'rgba(245,223,160,0.4)', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '8px' }}>
+                  <label style={{ display: 'block', fontFamily: 'var(--font-sans)', fontSize: '11px', color: 'rgba(48,34,25,0.78)', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: '8px' }}>
                     Message
                   </label>
                   <textarea
@@ -193,18 +192,18 @@ export default function ContactPage() {
                     required
                     value={formData.message}
                     onChange={e => setFormData(d => ({ ...d, message: e.target.value }))}
-                    style={{ width: '100%', background: 'rgba(201,146,14,0.04)', border: '1px solid rgba(201,146,14,0.2)', color: CREAM, fontFamily: 'var(--font-sans)', fontSize: '13px', padding: '12px 16px', outline: 'none', resize: 'none', boxSizing: 'border-box' }}
-                    onFocus={e => (e.currentTarget.style.borderColor = 'rgba(201,146,14,0.55)')}
-                    onBlur={e => (e.currentTarget.style.borderColor = 'rgba(201,146,14,0.2)')}
+                    style={{ width: '100%', background: 'rgba(180,154,96,0.04)', border: '1px solid rgba(180,154,96,0.3)', color: CREAM, fontFamily: 'var(--font-sans)', fontSize: '13px', padding: '12px 16px', outline: 'none', resize: 'none', boxSizing: 'border-box' }}
+                    onFocus={e => (e.currentTarget.style.borderColor = 'rgba(180,154,96,0.83)')}
+                    onBlur={e => (e.currentTarget.style.borderColor = 'rgba(180,154,96,0.3)')}
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={sending}
-                  style={{ width: '100%', padding: '16px', background: 'rgba(201,146,14,0.08)', border: '1px solid rgba(201,146,14,0.4)', color: GOLD, fontFamily: 'var(--font-sans)', fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', cursor: sending ? 'not-allowed' : 'pointer', opacity: sending ? 0.5 : 1, transition: 'all 0.3s' }}
-                  onMouseEnter={e => { if (!sending) { e.currentTarget.style.background = 'rgba(201,146,14,0.18)'; e.currentTarget.style.borderColor = 'rgba(201,146,14,0.7)' } }}
-                  onMouseLeave={e => { e.currentTarget.style.background = 'rgba(201,146,14,0.08)'; e.currentTarget.style.borderColor = 'rgba(201,146,14,0.4)' }}
+                  style={{ width: '100%', padding: '16px', background: 'rgba(180,154,96,0.08)', border: '1px solid rgba(180,154,96,0.6)', color: GOLD, fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', cursor: sending ? 'not-allowed' : 'pointer', opacity: sending ? 0.5 : 1, transition: 'all 0.3s' }}
+                  onMouseEnter={e => { if (!sending) { e.currentTarget.style.background = 'rgba(180,154,96,0.27)'; e.currentTarget.style.borderColor = 'rgba(180,154,96,1)' } }}
+                  onMouseLeave={e => { e.currentTarget.style.background = 'rgba(180,154,96,0.08)'; e.currentTarget.style.borderColor = 'rgba(180,154,96,0.6)' }}
                 >
                   {sending ? 'Sending...' : 'Send Message'}
                 </button>

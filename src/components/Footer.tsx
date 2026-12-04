@@ -39,105 +39,78 @@ export default function Footer() {
     setEmail('')
   }
 
+  const link = 'text-[#E9DFCC] text-sm hover:text-white transition-colors inline-block py-1'
+
   return (
-    <footer className="bg-[#6B3600] border-t border-[#C9920E]/30">
-      <div className="max-w-6xl mx-auto px-6 md:px-12 py-20">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-16">
+    <footer className="ec-dark" style={{ background: '#15120E', fontFamily: 'var(--font-sans)' }}>
+      {/* Newsletter: an invitation */}
+      <div className="border-b border-[#B49A60]/25">
+        <div className="ec-wrap py-12 md:py-16 grid gap-6 md:grid-cols-2 md:items-center">
           <div>
-            <p className="text-[#F5DFA0] tracking-[0.25em] uppercase text-sm font-light mb-4" style={{ fontFamily: 'var(--font-sans)' }}>
-              Ethereal Charm
-            </p>
-            <p className="text-[#F5DFA0]/70 text-sm leading-relaxed max-w-xs" style={{ fontFamily: 'var(--font-sans)' }}>
-              A luxurious, gender-neutral parfum. Crafted in London.
-            </p>
-            <div className="flex items-center gap-4 mt-6">
-              <a href="https://www.instagram.com/etherealcharmofficial" target="_blank" rel="noopener noreferrer"
-                className="text-[#F5DFA0]/60 hover:text-[#F5DFA0] transition-colors">
+            <p className="ec-eyebrow mb-3">The Ethereal Charm letter</p>
+            <h2 className="ec-display ec-h3">Join the world of Ethereal Charm</h2>
+            <p className="ec-body mt-3">Exclusive offers and new fragrance launches.</p>
+          </div>
+          {submitted ? (
+            <p className="ec-body">You&apos;re on the list.</p>
+          ) : (
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
+              <input
+                type="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                placeholder="Your email"
+                aria-label="Your email"
+                required
+                className="sm:flex-1 min-w-0 min-h-12 bg-transparent border border-[#B49A60]/60 text-[#F7F3E9] text-base px-4 placeholder:text-[#E7D8B9]/60 focus:border-[#E7D8B9]"
+              />
+              <button type="submit" className="ec-btn-line shrink-0" style={{ background: '#E7D8B9', borderColor: '#E7D8B9', color: '#15120E' }}>Join</button>
+            </form>
+          )}
+        </div>
+      </div>
+
+      <div className="ec-wrap pt-12 pb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-9 mb-10">
+          <div className="col-span-2">
+            <p className="uppercase text-[#F7F3E9] mb-3" style={{ fontFamily: 'var(--font-display)', letterSpacing: '0.2em', fontSize: 18 }}>Ethereal Charm</p>
+            <p className="ec-body max-w-xs">A luxurious, gender-neutral parfum. Crafted in London.</p>
+            <div className="flex items-center gap-2 mt-3 -ml-3">
+              <a href="https://www.instagram.com/etherealcharmofficial" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-11 h-11 flex items-center justify-center text-[#E7D8B9] hover:text-white">
                 <InstagramIcon />
               </a>
-              <a href="https://www.tiktok.com/@etherealcharmperfume" target="_blank" rel="noopener noreferrer"
-                className="text-[#F5DFA0]/60 hover:text-[#F5DFA0] transition-colors">
+              <a href="https://www.tiktok.com/@etherealcharmperfume" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="w-11 h-11 flex items-center justify-center text-[#E7D8B9] hover:text-white">
                 <TikTokIcon />
               </a>
             </div>
           </div>
 
           <div>
-            <p className="text-[#F5DFA0]/70 tracking-widest uppercase text-xs mb-6" style={{ fontFamily: 'var(--font-sans)' }}>Navigate</p>
-            <ul className="space-y-3">
-              {[['Home', '/'], ['Shop', '/shop'], ['Blog', '/blog'], ['About', '/about'], ['Contact', '/contact']].map(([label, href]) => (
-                <li key={href}>
-                  <Link href={href} className="text-[#F5DFA0]/65 text-sm hover:text-[#F5DFA0] transition-colors" style={{ fontFamily: 'var(--font-sans)' }}>
-                    {label}
-                  </Link>
-                </li>
+            <p className="ec-eyebrow mb-3">Navigate</p>
+            <ul>
+              {[['Home', '/'], ['Shop', '/shop'], ['Blog', '/blog'], ['About', '/about'], ['Contact', '/contact']].map(([name, href]) => (
+                <li key={href}><Link href={href} className={link}>{name}</Link></li>
               ))}
             </ul>
           </div>
 
           <div>
-            <p className="text-[#F5DFA0]/70 tracking-widest uppercase text-xs mb-6" style={{ fontFamily: 'var(--font-sans)' }}>Programs</p>
-            <ul className="space-y-3">
-              {[
-                ['Creators & Rewards', '/creators'],
-                ['Wholesale & Partnerships', '/wholesale-partnerships'],
-                ['Hotels & Corporate Gifting', '/hospitality-gifting'],
-              ].map(([label, href]) => (
-                <li key={href}>
-                  <Link href={href} className="text-[#F5DFA0]/65 text-sm hover:text-[#F5DFA0] transition-colors" style={{ fontFamily: 'var(--font-sans)' }}>
-                    {label}
-                  </Link>
-                </li>
+            <p className="ec-eyebrow mb-3">Programs</p>
+            <ul>
+              {[['Creators & Rewards', '/creators'], ['Wholesale & Partnerships', '/wholesale-partnerships'], ['Hotels & Corporate Gifting', '/hospitality-gifting']].map(([name, href]) => (
+                <li key={href}><Link href={href} className={link}>{name}</Link></li>
               ))}
             </ul>
-          </div>
-
-          <div>
-            <p className="text-[#F5DFA0]/70 tracking-widest uppercase text-xs mb-6" style={{ fontFamily: 'var(--font-sans)' }}>Join the list</p>
-            <p className="text-[#F5DFA0]/60 text-sm mb-4" style={{ fontFamily: 'var(--font-sans)' }}>
-              Exclusive offers &amp; new fragrance launches.
-            </p>
-            {submitted ? (
-              <p className="text-[#F5DFA0] text-sm tracking-wider" style={{ fontFamily: 'var(--font-sans)' }}>You&apos;re on the list.</p>
-            ) : (
-              <form onSubmit={handleSubmit} className="flex">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  placeholder="Your email"
-                  required
-                  className="flex-1 bg-transparent border border-[#C9920E]/30 text-[#F5DFA0] text-sm px-4 py-2.5 placeholder:text-[#F5DFA0]/25 focus:outline-none focus:border-[#C9920E]/60"
-                  style={{ fontFamily: 'var(--font-sans)' }}
-                />
-                <button type="submit"
-                  className="px-5 py-2.5 bg-[#C9920E] text-white text-xs tracking-widest uppercase font-medium hover:bg-[#E8A820] transition-colors shrink-0"
-                  style={{ fontFamily: 'var(--font-sans)' }}>
-                  Join
-                </button>
-              </form>
-            )}
           </div>
         </div>
 
-        <div className="border-t border-[#C9920E]/20 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex flex-col items-center md:items-start gap-1">
-            <p className="text-[#F5DFA0]/50 text-xs" style={{ fontFamily: 'var(--font-sans)' }}>
-              © {new Date().getFullYear()} Ethereal Charm. All rights reserved.
-            </p>
-            <p className="text-[#F5DFA0]/50 text-xs" style={{ fontFamily: 'var(--font-sans)' }}>
-              ABN 77 564 307 579
-            </p>
-          </div>
-          <div className="flex items-center gap-6">
-            {[['Terms & Conditions', '/terms'], ['Privacy Policy', '/privacy'], ['Shipping & Returns', '/shipping'], ['Media', '/media']].map(([label, href]) => (
-              <Link key={href} href={href}
-                className="text-[#F5DFA0]/50 text-xs hover:text-[#F5DFA0] transition-colors"
-                style={{ fontFamily: 'var(--font-sans)' }}>
-                {label}
-              </Link>
+        <div className="border-t border-[#B49A60]/25 pt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
+            {[['Terms & Conditions', '/terms'], ['Privacy Policy', '/privacy'], ['Shipping & Returns', '/shipping'], ['Media', '/media']].map(([name, href]) => (
+              <Link key={href} href={href} className="text-[#E7D8B9]/80 text-xs hover:text-white py-1">{name}</Link>
             ))}
           </div>
+          <p className="text-[#E7D8B9]/70 text-xs">© {new Date().getFullYear()} Ethereal Charm. All rights reserved. · ABN 77 564 307 579</p>
         </div>
       </div>
     </footer>
