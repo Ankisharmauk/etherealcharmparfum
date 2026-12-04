@@ -41,11 +41,10 @@ export default function MediaPage() {
           <p className="tracking-[0.25em] uppercase mb-8" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD }}>
             As Featured In
           </p>
-          <a
-            href="https://lamaisonculture.com/Article?slug=ankita-sharma-crafting-scent-story-and-modern-luxury"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block p-6 transition-colors hover:bg-[rgba(181,152,93,0.08)]"
+          {/* Unlinked while the publisher's site is down. Article address:
+              https://lamaisonculture.com/Article?slug=ankita-sharma-crafting-scent-story-and-modern-luxury */}
+          <div
+            className="block p-6"
             style={{ background: 'rgba(181,152,93,0.04)', border: '1px solid rgba(181,152,93,0.3)', borderLeft: '2px solid rgba(181,152,93,0.75)' }}
           >
             <p className="mb-2" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#302219' }}>
@@ -57,10 +56,7 @@ export default function MediaPage() {
             <time dateTime="2026-03-09" style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: '#302219' }}>
               9 March 2026
             </time>
-            <span className="block mt-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: GOLD }}>
-              Read the feature →
-            </span>
-          </a>
+          </div>
         </div>
 
         {/* Contact block */}

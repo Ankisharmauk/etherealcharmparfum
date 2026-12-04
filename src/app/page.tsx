@@ -106,8 +106,9 @@ const speakableSchema = {
 }
 
 // Newest first: add a feature here and the section lays itself out.
+// live: false shows the feature without a link (the publisher's site is down). The media page has the same card.
 const PRESS = [
-  { outlet: 'La Maison Culture', title: 'Ankita Sharma: Crafting Scent, Story and Modern Luxury', date: '2026-03-09', shown: '9 March 2026', href: 'https://lamaisonculture.com/Article?slug=ankita-sharma-crafting-scent-story-and-modern-luxury' },
+  { live: false, outlet: 'La Maison Culture', title: 'Ankita Sharma: Crafting Scent, Story and Modern Luxury', date: '2026-03-09', shown: '9 March 2026', href: 'https://lamaisonculture.com/Article?slug=ankita-sharma-crafting-scent-story-and-modern-luxury' },
 ]
 
 const PARTNERS = [
@@ -198,16 +199,19 @@ export default function HomePage() {
       <section className="ec-section ec-champagne">
         <div className="ec-wrap">
           <p className="ec-eyebrow mb-8">As featured in</p>
-          {PRESS.map((a) => (
-            <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className="group grid md:grid-cols-[1fr_2fr] gap-4 md:gap-12 py-8 border-t border-[#B5985D]/50">
-              <p className="ec-display" style={{ fontSize: '1.9rem', fontStyle: 'italic' }}>{a.outlet}</p>
-              <div>
-                <h2 className="ec-display ec-h2">{a.title}</h2>
-                <time dateTime={a.date} className="ec-eyebrow block mt-4 mb-5">{a.shown}</time>
-                <span className="ec-link">Read the feature</span>
-              </div>
-            </a>
-          ))}
+          {PRESS.map((a) => {
+            const Tag = a.live ? 'a' : 'div'
+            return (
+              <Tag key={a.href} {...(a.live ? { href: a.href, target: '_blank', rel: 'noopener noreferrer' } : {})} className="group grid md:grid-cols-[1fr_2fr] gap-4 md:gap-12 py-8 border-t border-[#B5985D]/50">
+                <p className="ec-display" style={{ fontSize: '1.9rem', fontStyle: 'italic' }}>{a.outlet}</p>
+                <div>
+                  <h2 className="ec-display ec-h2">{a.title}</h2>
+                  <time dateTime={a.date} className="ec-eyebrow block mt-4 mb-5">{a.shown}</time>
+                  {a.live && <span className="ec-link">Read the feature</span>}
+                </div>
+              </Tag>
+            )
+          })}
           <div className="border-t border-[#B5985D]/50 pt-6"><Link href="/media" className="ec-link">Press enquiries</Link></div>
         </div>
       </section>

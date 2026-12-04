@@ -37,7 +37,7 @@ export const products: Product[] = [
       'Long-lasting formula — 8 to 12 hours',
       '10 ml spray bottle',
     ],
-    image: '/images/parfum-label-detail.jpg',
+    image: '/images/parfum-travertine.jpg',
     badge: 'Elegance on the go',
   },
   {
