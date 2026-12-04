@@ -6,20 +6,20 @@ export const metadata: Metadata = {
   description: 'Media and press enquiries for Ethereal Charm. For interview requests, product information, and brand assets, contact info@theetherealcharm.com.',
 }
 
-const GOLD = '#79664C'
+const GOLD = '#664F35'
 const CREAM = '#302219'
 
 export default function MediaPage() {
   return (
-    <div style={{ background: '#F7F3E9', minHeight: '100vh' }}>
+    <div style={{ background: '#F5F0E4', minHeight: '100vh' }}>
 
       {/* Header */}
       <section
         style={{
-          background: 'radial-gradient(ellipse 120% 80% at 50% 0%, #EFE8D8 0%, #F7F3E9 70%)',
+          background: '#E5D4B2',
           padding: '140px 0 80px',
           textAlign: 'center',
-          borderBottom: '1px solid rgba(180,154,96,0.18)',
+          borderBottom: '1px solid #B5985D',
         }}
       >
         <p className="tracking-[0.3em] uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD }}>
@@ -28,7 +28,7 @@ export default function MediaPage() {
         <h1 className="font-light" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(36px, 5vw, 60px)', color: CREAM }}>
           Media Enquiries
         </h1>
-        <p className="mt-5 max-w-md mx-auto px-6" style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '22px', color: 'rgba(48,34,25,0.78)' }}>
+        <p className="mt-5 max-w-md mx-auto px-6" style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '22px', color: '#302219' }}>
           For all press, editorial, and media enquiries, please reach out directly.
         </p>
       </section>
@@ -45,16 +45,16 @@ export default function MediaPage() {
             href="https://lamaisonculture.com/Article?slug=ankita-sharma-crafting-scent-story-and-modern-luxury"
             target="_blank"
             rel="noopener noreferrer"
-            className="block p-6 transition-colors hover:bg-[rgba(180,154,96,0.08)]"
-            style={{ background: 'rgba(180,154,96,0.04)', border: '1px solid rgba(180,154,96,0.3)', borderLeft: '2px solid rgba(180,154,96,0.75)' }}
+            className="block p-6 transition-colors hover:bg-[rgba(181,152,93,0.08)]"
+            style={{ background: 'rgba(181,152,93,0.04)', border: '1px solid rgba(181,152,93,0.3)', borderLeft: '2px solid rgba(181,152,93,0.75)' }}
           >
-            <p className="mb-2" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(48,34,25,0.78)' }}>
+            <p className="mb-2" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#302219' }}>
               La Maison Culture
             </p>
             <p style={{ fontFamily: 'var(--font-display)', fontSize: '20px', color: CREAM, fontWeight: 300, marginBottom: '6px' }}>
               Ankita Sharma: Crafting Scent, Story and Modern Luxury
             </p>
-            <time dateTime="2026-03-09" style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'rgba(48,34,25,0.78)' }}>
+            <time dateTime="2026-03-09" style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: '#302219' }}>
               9 March 2026
             </time>
             <span className="block mt-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: GOLD }}>
@@ -67,12 +67,12 @@ export default function MediaPage() {
         <div
           className="mb-16 p-10 text-center"
           style={{
-            background: 'rgba(180,154,96,0.04)',
-            border: '1px solid rgba(180,154,96,0.3)',
+            background: 'rgba(181,152,93,0.04)',
+            border: '1px solid rgba(181,152,93,0.3)',
           }}
         >
-          <div style={{ width: 32, height: 1, background: 'rgba(180,154,96,0.75)', margin: '0 auto 24px' }} />
-          <p className="mb-2" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(48,34,25,0.78)' }}>
+          <div style={{ width: 32, height: 1, background: 'rgba(181,152,93,0.75)', margin: '0 auto 24px' }} />
+          <p className="mb-2" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#302219' }}>
             Contact
           </p>
           <a
@@ -89,10 +89,10 @@ export default function MediaPage() {
           >
             info@theetherealcharm.com
           </a>
-          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'rgba(48,34,25,0.78)' }}>
+          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: '#302219' }}>
             We aim to respond to all media enquiries within two business days.
           </p>
-          <div style={{ width: 32, height: 1, background: 'rgba(180,154,96,0.75)', margin: '24px auto 0' }} />
+          <div style={{ width: 32, height: 1, background: 'rgba(181,152,93,0.75)', margin: '24px auto 0' }} />
         </div>
 
         {/* What we handle */}
@@ -111,14 +111,14 @@ export default function MediaPage() {
               <div
                 key={title}
                 className="flex gap-5 p-5"
-                style={{ background: 'rgba(180,154,96,0.03)', border: '1px solid rgba(180,154,96,0.18)' }}
+                style={{ background: 'rgba(181,152,93,0.03)', border: '1px solid rgba(181,152,93,0.18)' }}
               >
-                <div style={{ width: 3, flexShrink: 0, background: 'rgba(180,154,96,0.6)', borderRadius: 2, marginTop: 2 }} />
+                <div style={{ width: 3, flexShrink: 0, background: 'rgba(181,152,93,0.6)', borderRadius: 2, marginTop: 2 }} />
                 <div>
                   <p style={{ fontFamily: 'var(--font-display)', fontSize: '17px', color: CREAM, fontWeight: 300, marginBottom: '4px' }}>
                     {title}
                   </p>
-                  <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '22px', color: 'rgba(48,34,25,0.78)' }}>
+                  <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '22px', color: '#302219' }}>
                     {body}
                   </p>
                 </div>
@@ -130,9 +130,9 @@ export default function MediaPage() {
         {/* About the brand — quick context for journalists */}
         <div
           className="p-8 mb-16"
-          style={{ background: 'rgba(180,154,96,0.04)', border: '1px solid rgba(180,154,96,0.22)', borderLeft: '2px solid rgba(180,154,96,0.75)' }}
+          style={{ background: 'rgba(181,152,93,0.04)', border: '1px solid rgba(181,152,93,0.22)', borderLeft: '2px solid rgba(181,152,93,0.75)' }}
         >
-          <p className="tracking-[0.25em] uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: 'rgba(48,34,25,0.78)' }}>
+          <p className="tracking-[0.25em] uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: '#302219' }}>
             About Ethereal Charm
           </p>
           <p style={{ fontFamily: 'var(--font-display)', fontSize: '16px', color: CREAM, fontWeight: 300, lineHeight: 1.7, fontStyle: 'italic' }}>
@@ -143,13 +143,13 @@ export default function MediaPage() {
         <div className="flex items-center gap-8">
           <Link
             href="/"
-            style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(48,34,25,0.78)' }}
+            style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#302219' }}
           >
             ← Back to Home
           </Link>
           <Link
             href="/about"
-            style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(48,34,25,0.78)' }}
+            style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#302219' }}
           >
             Our Story →
           </Link>

@@ -4,8 +4,8 @@ import type { UnitPrice } from '@/data/promotion'
 // Not on sale: the single regular price, exactly as before. On sale: the verified regular price crossed out, the Black Friday price prominent, and a quiet "Save N%" label.
 // The regular price and the percentage only ever appear when src/data/promotion.ts has verified them.
 
-const GOLD = '#79664C'
-const CHAMPAGNE = '#E7D8B9'
+const GOLD = '#664F35'
+const CHAMPAGNE = '#E5D4B2'
 const ESPRESSO = '#302219'
 
 const fmt = (n: number, decimals: boolean) => (decimals ? n.toFixed(2) : String(n))
@@ -39,7 +39,7 @@ export default function PriceTag({
     <span className="inline-flex flex-wrap items-baseline" style={{ gap: size === 'sm' ? '6px 8px' : '6px 12px' }}>
       <s
         aria-label={`Regular price A$${fmt(unit.regularPrice ?? 0, decimals)}`}
-        style={{ fontFamily: 'var(--font-display)', fontSize: was, color: wasColor, textDecorationColor: 'rgba(180,154,96,0.8)' }}
+        style={{ fontFamily: 'var(--font-display)', fontSize: was, color: wasColor, textDecorationColor: 'rgba(181,152,93,0.8)' }}
       >
         A${fmt(unit.regularPrice ?? 0, decimals)}
       </s>

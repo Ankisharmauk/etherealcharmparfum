@@ -44,7 +44,7 @@ export default function Footer() {
   return (
     <footer className="ec-dark" style={{ background: '#15120E', fontFamily: 'var(--font-sans)' }}>
       {/* Newsletter: an invitation */}
-      <div className="border-b border-[#B49A60]/25">
+      <div className="border-b border-[#B5985D]/25">
         <div className="ec-wrap py-12 md:py-16 grid gap-6 md:grid-cols-2 md:items-center">
           <div>
             <p className="ec-eyebrow mb-3">The Ethereal Charm letter</p>
@@ -62,9 +62,9 @@ export default function Footer() {
                 placeholder="Your email"
                 aria-label="Your email"
                 required
-                className="sm:flex-1 min-w-0 min-h-12 bg-transparent border border-[#B49A60]/60 text-[#F7F3E9] text-base px-4 placeholder:text-[#E7D8B9]/60 focus:border-[#E7D8B9]"
+                className="sm:flex-1 min-w-0 min-h-12 bg-transparent border border-[#B5985D]/60 text-[#F5F0E4] text-base px-4 placeholder:text-[#E5D4B2]/60 focus:border-[#E5D4B2]"
               />
-              <button type="submit" className="ec-btn-line shrink-0" style={{ background: '#E7D8B9', borderColor: '#E7D8B9', color: '#15120E' }}>Join</button>
+              <button type="submit" className="ec-btn-line shrink-0" style={{ background: '#E5D4B2', borderColor: '#E5D4B2', color: '#15120E' }}>Join</button>
             </form>
           )}
         </div>
@@ -73,13 +73,13 @@ export default function Footer() {
       <div className="ec-wrap pt-12 pb-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-9 mb-10">
           <div className="col-span-2">
-            <p className="uppercase text-[#F7F3E9] mb-3" style={{ fontFamily: 'var(--font-display)', letterSpacing: '0.2em', fontSize: 18 }}>Ethereal Charm</p>
+            <p className="uppercase text-[#F5F0E4] mb-3" style={{ fontFamily: 'var(--font-display)', letterSpacing: '0.2em', fontSize: 18 }}>Ethereal Charm</p>
             <p className="ec-body max-w-xs">A luxurious, gender-neutral parfum. Crafted in London.</p>
             <div className="flex items-center gap-2 mt-3 -ml-3">
-              <a href="https://www.instagram.com/etherealcharmofficial" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-11 h-11 flex items-center justify-center text-[#E7D8B9] hover:text-white">
+              <a href="https://www.instagram.com/etherealcharmofficial" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-11 h-11 flex items-center justify-center text-[#E5D4B2] hover:text-white">
                 <InstagramIcon />
               </a>
-              <a href="https://www.tiktok.com/@etherealcharmperfume" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="w-11 h-11 flex items-center justify-center text-[#E7D8B9] hover:text-white">
+              <a href="https://www.tiktok.com/@etherealcharmperfume" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="w-11 h-11 flex items-center justify-center text-[#E5D4B2] hover:text-white">
                 <TikTokIcon />
               </a>
             </div>
@@ -104,13 +104,13 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-[#B49A60]/25 pt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="border-t border-[#B5985D]/25 pt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex flex-wrap gap-x-5 gap-y-1">
             {[['Terms & Conditions', '/terms'], ['Privacy Policy', '/privacy'], ['Shipping & Returns', '/shipping'], ['Media', '/media']].map(([name, href]) => (
-              <Link key={href} href={href} className="text-[#E7D8B9]/80 text-xs hover:text-white py-1">{name}</Link>
+              <Link key={href} href={href} className="text-[#E5D4B2]/80 text-xs hover:text-white py-1">{name}</Link>
             ))}
           </div>
-          <p className="text-[#E7D8B9]/70 text-xs">© {new Date().getFullYear()} Ethereal Charm. All rights reserved. · ABN 77 564 307 579</p>
+          <p className="text-[#E5D4B2]/70 text-xs">© {new Date().getFullYear()} Ethereal Charm. All rights reserved. · ABN 77 564 307 579</p>
         </div>
       </div>
     </footer>

@@ -14,7 +14,7 @@ export default function ProductShowcase({ promoActive, headingLevel = 'h3' }: { 
         return (
           <article key={p.id} className={`ec-piece ${signature ? 'ec-dark ec-piece-signature' : 'ec-piece-miniature'}`}>
             <Link href={`/shop/${p.slug}`} className="group ec-niche" aria-label={`${p.displayName}, ${p.size} parfum`}>
-              <Image src={p.image} alt={`${p.name}, ${p.size}`} fill sizes="(min-width: 768px) 440px, 90vw" className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]" />
+              <Image src={p.image} alt={signature ? `${p.name}, ${p.size}` : 'Close-up of the Ethereal Charm gold label'} fill sizes="(min-width: 768px) 440px, 90vw" className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]" />
             </Link>
             {p.badge && <p className="ec-eyebrow mt-6" style={{ fontSize: 10 }}>{p.badge}</p>}
             <Heading className="ec-display mt-5" style={{ fontSize: 'clamp(2rem, 3.4vw, 2.5rem)' }}>{p.displayName}</Heading>

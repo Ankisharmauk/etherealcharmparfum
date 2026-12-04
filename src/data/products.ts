@@ -37,8 +37,8 @@ export const products: Product[] = [
       'Long-lasting formula — 8 to 12 hours',
       '10 ml spray bottle',
     ],
-    image: '/images/parfum-travertine.jpg',
-    badge: 'Best for gifting',
+    image: '/images/parfum-label-detail.jpg',
+    badge: 'Elegance on the go',
   },
   {
     id: 'ethereal-charm-25ml',
@@ -60,7 +60,7 @@ export const products: Product[] = [
       '25 ml spray bottle',
     ],
     image: '/images/parfum-travertine.jpg',
-    badge: 'Limited offer',
+    badge: 'The signature collection',
   },
 ]
 

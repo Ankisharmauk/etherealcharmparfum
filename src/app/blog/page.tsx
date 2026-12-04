@@ -24,20 +24,20 @@ export const metadata: Metadata = {
   },
 }
 
-const GOLD = '#79664C'
+const GOLD = '#664F35'
 const CREAM = '#302219'
 
 export default function BlogPage() {
   return (
-    <div style={{ background: '#F7F3E9', minHeight: '100vh' }}>
+    <div style={{ background: '#F5F0E4', minHeight: '100vh' }}>
 
       {/* Header */}
       <section
         style={{
-          background: 'radial-gradient(ellipse 120% 80% at 50% 0%, #EFE8D8 0%, #F7F3E9 70%)',
+          background: 'radial-gradient(ellipse 120% 80% at 50% 0%, #EDE2C9 0%, #F5F0E4 70%)',
           padding: '140px 0 80px',
           textAlign: 'center',
-          borderBottom: '1px solid rgba(180,154,96,0.18)',
+          borderBottom: '1px solid rgba(181,152,93,0.18)',
         }}
       >
         <p className="tracking-[0.35em] uppercase font-light mb-5" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD }}>
@@ -46,7 +46,7 @@ export default function BlogPage() {
         <h1 className="font-light" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(36px, 5vw, 64px)', color: CREAM }}>
           Stories &amp; Insights
         </h1>
-        <p className="mt-5 max-w-md mx-auto px-6" style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '22px', color: 'rgba(48,34,25,0.78)' }}>
+        <p className="mt-5 max-w-md mx-auto px-6" style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '22px', color: '#302219' }}>
           Fragrance guides, perspectives on luxury scent, and the craft behind the bottle.
         </p>
       </section>
@@ -61,8 +61,8 @@ export default function BlogPage() {
                 href={`/blog/${post.slug}`}
                 className="group flex flex-col overflow-hidden"
                 style={{
-                  background: 'rgba(180,154,96,0.04)',
-                  border: '1px solid rgba(180,154,96,0.21)',
+                  background: 'rgba(181,152,93,0.04)',
+                  border: '1px solid rgba(181,152,93,0.21)',
                   transition: 'border-color 0.3s ease',
                 }}
               >
@@ -74,23 +74,23 @@ export default function BlogPage() {
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
-                  <div className="absolute inset-0" style={{ background: 'rgba(247,243,233,0.04)' }} />
+                  <div className="absolute inset-0" style={{ background: 'rgba(245,240,228,0.04)' }} />
                   <span
                     className="absolute top-4 left-4 tracking-widest uppercase"
-                    style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD, background: 'rgba(247,243,233,0.92)', padding: '4px 10px', border: '1px solid rgba(180,154,96,0.38)' }}
+                    style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD, background: 'rgba(245,240,228,0.92)', padding: '4px 10px', border: '1px solid rgba(181,152,93,0.38)' }}
                   >
                     {post.category}
                   </span>
                 </div>
                 <div className="flex flex-col gap-3 p-6 flex-1">
                   <div className="flex items-center justify-between">
-                    <span style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: 'rgba(48,34,25,0.78)' }}>{post.date}</span>
-                    <span style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: 'rgba(48,34,25,0.78)' }}>{post.readTime}</span>
+                    <span style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: '#302219' }}>{post.date}</span>
+                    <span style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: '#302219' }}>{post.readTime}</span>
                   </div>
                   <h2 className="font-light" style={{ fontFamily: 'var(--font-display)', fontSize: '20px', color: CREAM, lineHeight: 1.35 }}>
                     {post.title}
                   </h2>
-                  <p className="flex-1" style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '22px', color: 'rgba(48,34,25,0.78)' }}>
+                  <p className="flex-1" style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '22px', color: '#302219' }}>
                     {post.excerpt.slice(0, 120)}...
                   </p>
                   <span

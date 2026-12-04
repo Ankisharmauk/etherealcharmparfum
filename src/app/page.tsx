@@ -156,7 +156,7 @@ export default function HomePage() {
       </section>
 
       {/* Olfactory signature */}
-      <section className="ec-section" style={{ background: 'var(--champagne)' }}>
+      <section className="ec-section ec-champagne">
         <div className="ec-wrap">
           <OlfactorySignature />
         </div>
@@ -171,21 +171,35 @@ export default function HomePage() {
           <p className="ec-eyebrow mb-3">Our Commitment</p>
           <h2 className="ec-display ec-h2 mb-5">Crafted in London,<br />with intention.</h2>
           <p className="speakable-commitment ec-body max-w-md">A high-concentration parfum, made with premium, carefully chosen ingredients for individuality and quiet, lasting presence.</p>
-          <ul className="mt-7 mb-8 w-full max-w-md border-t border-[#B49A60]/35">
+          <ul className="mt-7 mb-8 w-full max-w-md border-t border-[#B5985D]/35">
             {['Crafted in London', 'Gender-neutral', 'High-concentration parfum'].map((x) => (
-              <li key={x} className="ec-eyebrow py-3 border-b border-[#B49A60]/35">{x}</li>
+              <li key={x} className="ec-eyebrow py-3 border-b border-[#B5985D]/35">{x}</li>
             ))}
           </ul>
           <Link href="/about" className="ec-link">The story</Link>
         </div>
       </section>
 
+      {/* Architecture */}
+      <section className="grid md:grid-cols-2" style={{ background: 'var(--ivory)' }}>
+        <div className="ec-drift relative overflow-hidden bg-[#E5D4B2] h-[clamp(380px,72svh,660px)] md:h-auto md:aspect-[4/5]">
+          <Image src="/images/london-townhouse.jpg" alt="A white townhouse with a columned entrance and clipped greenery" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" style={{ objectPosition: '50% 52%' }} />
+        </div>
+        <div className="px-6 py-14 md:px-16 flex flex-col items-center justify-center text-center">
+          <p className="ec-eyebrow mb-4">London</p>
+          <h2 className="ec-display ec-h2 max-w-md">A love affair with London.</h2>
+          <span className="ec-rule" aria-hidden="true" />
+          <p className="ec-display italic max-w-sm mb-8" style={{ fontSize: '1.4rem', lineHeight: 1.5 }}>The craft, the precision, the refusal to settle.</p>
+          <Link href="/about" className="ec-link">Our Story</Link>
+        </div>
+      </section>
+
       {/* Media */}
-      <section className="ec-section">
+      <section className="ec-section ec-champagne">
         <div className="ec-wrap">
           <p className="ec-eyebrow mb-8">As featured in</p>
           {PRESS.map((a) => (
-            <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className="group grid md:grid-cols-[1fr_2fr] gap-4 md:gap-12 py-8 border-t border-[#B49A60]/50">
+            <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className="group grid md:grid-cols-[1fr_2fr] gap-4 md:gap-12 py-8 border-t border-[#B5985D]/50">
               <p className="ec-display" style={{ fontSize: '1.9rem', fontStyle: 'italic' }}>{a.outlet}</p>
               <div>
                 <h2 className="ec-display ec-h2">{a.title}</h2>
@@ -194,18 +208,18 @@ export default function HomePage() {
               </div>
             </a>
           ))}
-          <div className="border-t border-[#B49A60]/50 pt-6"><Link href="/media" className="ec-link">Press enquiries</Link></div>
+          <div className="border-t border-[#B5985D]/50 pt-6"><Link href="/media" className="ec-link">Press enquiries</Link></div>
         </div>
       </section>
 
       {/* Partners */}
-      <section className="ec-section" style={{ background: '#EFE8D8' }}>
+      <section className="ec-section" style={{ background: '#EDE2C9' }}>
         <div className="ec-wrap">
           <p className="ec-eyebrow mb-3">London · Australia</p>
           <h2 className="ec-display ec-h2 mb-8 md:mb-12">Our Partners</h2>
           <ul className="grid md:grid-cols-2 md:gap-x-16">
             {PARTNERS.map((p) => (
-              <li key={p.name} className="py-6 border-t border-[#B49A60]/50">
+              <li key={p.name} className="py-6 border-t border-[#B5985D]/50">
                 <h3 className="ec-display ec-h3">{p.name}</h3>
                 <p className="ec-eyebrow mt-1 mb-2">{p.place}</p>
                 <p className="ec-body mb-3">{p.body}</p>

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
-const GOLD = '#79664C'
+const GOLD = '#664F35'
 const CREAM = '#302219'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -21,7 +21,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
           fontWeight: 300,
           marginBottom: '16px',
           paddingBottom: '10px',
-          borderBottom: '1px solid rgba(180,154,96,0.27)',
+          borderBottom: '1px solid rgba(181,152,93,0.27)',
         }}
       >
         {title}
@@ -31,7 +31,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
           fontFamily: 'var(--font-sans)',
           fontSize: '14px',
           lineHeight: '26px',
-          color: 'rgba(48,34,25,0.78)',
+          color: '#302219',
         }}
       >
         {children}
@@ -59,15 +59,15 @@ function LI({ children }: { children: React.ReactNode }) {
 
 export default function TermsPage() {
   return (
-    <div style={{ background: '#F7F3E9', minHeight: '100vh' }}>
+    <div style={{ background: '#F5F0E4', minHeight: '100vh' }}>
 
       {/* Header */}
       <section
         style={{
-          background: 'radial-gradient(ellipse 120% 80% at 50% 0%, #EFE8D8 0%, #F7F3E9 70%)',
+          background: 'radial-gradient(ellipse 120% 80% at 50% 0%, #EDE2C9 0%, #F5F0E4 70%)',
           padding: '140px 0 72px',
           textAlign: 'center',
-          borderBottom: '1px solid rgba(180,154,96,0.18)',
+          borderBottom: '1px solid rgba(181,152,93,0.18)',
         }}
       >
         <p className="tracking-[0.3em] uppercase mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD }}>
@@ -76,7 +76,7 @@ export default function TermsPage() {
         <h1 className="font-light" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(36px, 5vw, 60px)', color: CREAM }}>
           Terms &amp; Conditions
         </h1>
-        <p className="mt-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'rgba(48,34,25,0.78)', letterSpacing: '0.05em' }}>
+        <p className="mt-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: '#302219', letterSpacing: '0.05em' }}>
           Last updated: June 2026
         </p>
       </section>
@@ -207,10 +207,10 @@ export default function TermsPage() {
           </P>
         </Section>
 
-        <div className="mt-16 pt-8" style={{ borderTop: '1px solid rgba(180,154,96,0.18)' }}>
+        <div className="mt-16 pt-8" style={{ borderTop: '1px solid rgba(181,152,93,0.18)' }}>
           <Link
             href="/"
-            style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(48,34,25,0.78)' }}
+            style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#302219' }}
           >
             ← Back to Home
           </Link>

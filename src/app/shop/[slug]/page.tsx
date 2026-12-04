@@ -21,7 +21,7 @@ import {
   type SubscriptionMonths,
 } from '@/data/subscription'
 
-const GOLD = '#79664C'
+const GOLD = '#664F35'
 const CREAM = '#302219'
 
 export default function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -78,9 +78,9 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
         <div className="max-w-6xl mx-auto md:px-12 md:py-14 grid grid-cols-1 md:grid-cols-2 md:gap-14 items-start">
 
           {/* Photograph */}
-          <div className="relative h-[52svh] min-h-[340px] md:h-auto md:aspect-[4/5] md:sticky md:top-[104px] overflow-hidden bg-[#E7D8B9]">
-            <Image src="/images/parfum-hero-wide.jpg" alt={`${product.name}, ${product.size}`} fill priority sizes="(min-width: 768px) 80vw, 170vw" className="object-cover" style={{ objectPosition: '50% 55%' }} />
-            {product.badge && <span className="ec-eyebrow absolute top-3 left-3 bg-[#F7F3E9]/90 px-3 py-1.5" style={{ color: '#302219', fontSize: 10 }}>{product.badge}</span>}
+          <div className="relative h-[52svh] min-h-[340px] md:h-auto md:aspect-[4/5] md:sticky md:top-[104px] overflow-hidden bg-[#E5D4B2]">
+            <Image src={product.size === '25ml' ? '/images/parfum-hero-wide.jpg' : product.image} alt={product.size === '25ml' ? `${product.name}, ${product.size}` : 'Close-up of the Ethereal Charm gold label'} fill priority sizes="(min-width: 768px) 80vw, 170vw" className="object-cover" style={{ objectPosition: '50% 55%' }} />
+            {product.badge && <span className="ec-eyebrow absolute top-3 left-3 bg-[#F5F0E4]/90 px-3 py-1.5" style={{ color: '#302219', fontSize: 10 }}>{product.badge}</span>}
           </div>
 
           {/* Info */}
@@ -116,11 +116,11 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
                     onClick={() => setMode(opt.value)}
                     className="text-left p-4 transition-all duration-300"
                     style={{
-                      background: active ? '#EFE6D0' : '#FFFDF8',
+                      background: active ? '#EADDBF' : '#FBF7EC',
                       border: `1px solid ${active ? '#302219' : '#CDBB97'}`,
                     }}
                   >
-                    <span className="block" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: active ? '#302219' : '#79664C' }}>
+                    <span className="block" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: active ? '#302219' : '#664F35' }}>
                       {opt.title}
                     </span>
                     <span className="block mt-2" style={{ fontFamily: 'var(--font-display)', fontSize: '20px', color: CREAM }}>
@@ -137,7 +137,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
               </button>
             ) : (
               <div>
-                <label className="block mb-2" htmlFor="sub-frequency" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#79664C' }}>
+                <label className="block mb-2" htmlFor="sub-frequency" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#664F35' }}>
                   Delivery frequency
                 </label>
                 <select
@@ -154,9 +154,9 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
                 {/* Subscription terms */}
                 <div
                   className="mb-5 p-5"
-                  style={{ background: '#EFE8D8' }}
+                  style={{ background: '#EDE2C9' }}
                 >
-                  <p className="tracking-widest uppercase mb-3" style={{ fontFamily: 'var(--font-sans)', fontSize: '9px', color: '#79664C' }}>
+                  <p className="tracking-widest uppercase mb-3" style={{ fontFamily: 'var(--font-sans)', fontSize: '9px', color: '#664F35' }}>
                     Subscription terms
                   </p>
                   <ul className="space-y-2" style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', lineHeight: '20px', color: '#4D3D2F' }}>
@@ -182,9 +182,9 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
             )}
 
             {/* Details */}
-            <ul className="mt-10 border-t border-[#B49A60]/50">
+            <ul className="mt-10 border-t border-[#B5985D]/50">
               {product.details.map((detail) => (
-                <li key={detail} className="ec-body py-2.5 border-b border-[#B49A60]/50">{detail}</li>
+                <li key={detail} className="ec-body py-2.5 border-b border-[#B5985D]/50">{detail}</li>
               ))}
             </ul>
 
@@ -198,13 +198,13 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
 
       {/* Related */}
       {products.filter(p => p.id !== product.id).length > 0 && (
-        <section style={{ background: '#EFE8D8' }} className="py-12 md:py-20">
+        <section style={{ background: '#EDE2C9' }} className="py-12 md:py-20">
           <div className="ec-wrap">
             <p className="ec-eyebrow mb-6">You may also like</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {products.filter(p => p.id !== product.id).map(p => (
                 <Link key={p.id} href={`/shop/${p.slug}`} className="flex items-center gap-5">
-                  <div className="relative shrink-0 overflow-hidden bg-[#E7D8B9]" style={{ width: 96, height: 120 }}>
+                  <div className="relative shrink-0 overflow-hidden bg-[#E5D4B2]" style={{ width: 96, height: 120 }}>
                     <Image src={p.image} alt={p.name} fill sizes="96px" className="object-cover" />
                   </div>
                   <div>

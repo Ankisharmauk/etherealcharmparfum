@@ -4,8 +4,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 
-const DARK = '#F7F3E9'
-const GOLD = '#79664C'
+const DARK = '#F5F0E4'
+const GOLD = '#664F35'
 const CREAM = '#302219'
 
 export default function AboutPage() {
@@ -59,45 +59,37 @@ export default function AboutPage() {
       </section>
 
       {/* ── THE STORY ─────────────────────────────────────────────── */}
-      <section style={{ background: 'linear-gradient(180deg, #F7F3E9 0%, #EFE8D8 60%, #F7F3E9 100%)', padding: '72px 0' }}>
-        <div className="max-w-6xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+      <section className="ec-section ec-champagne">
+        <div className="ec-wrap grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
+          <div className="md:col-span-2 text-center flex flex-col items-center">
+            <p className="ec-eyebrow mb-4">Our Story</p>
+            <h2 className="ec-display ec-h2">The Story of Ethereal Charm</h2>
+            <span className="ec-rule" aria-hidden="true" />
+          </div>
 
-          <div className="reveal-left relative order-2 md:order-1 aspect-[4/5] overflow-hidden bg-[#E7D8B9]">
-            <Image src="/images/parfum-travertine.jpg" alt="Ethereal Charm Parfum — crafted in London" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          <div className="relative aspect-[4/5] overflow-hidden bg-[#E5D4B2] outline outline-1 outline-[#B5985D] -outline-offset-1 order-2 md:order-1 md:sticky md:top-[104px]">
+            <Image src="/images/london-townhouse.jpg" alt="A white townhouse with a columned entrance and clipped greenery" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </div>
 
           <div className="order-1 md:order-2">
-            <p className="reveal tracking-[0.3em] uppercase font-light mb-6" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD }}>
-              Our Story
-            </p>
-            <h2
-              className="reveal font-light leading-tight mb-10"
-              style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(32px, 4vw, 52px)', color: CREAM, transitionDelay: '0.1s' }}
-            >
-              The Story of<br />Ethereal Charm
-            </h2>
-            <div className="space-y-6">
-              {[
-                'Ethereal Charm was born not in a laboratory, but from a feeling. The unmistakable warmth of walking through a London market on a cold morning, the silk of a well-worn leather book, the quiet confidence of a room that smells extraordinary.',
-                'Our founder, Ankita Sharma, a New Zealander who found her creative home in London, spent years searching for a fragrance that felt both timeless and alive. When she could not find it, she made it herself. The first bottle was made on a Mother\'s Day in London — a fitting beginning for something born out of love.',
-                'Every bottle is handcrafted in London with precision and care. No shortcuts, no compromise. The formula is a high-concentration parfum, more oil, less filler, so it lasts on the skin for hours without re-application.',
-                'Ethereal Charm is designed to be worn by anyone who refuses to be ordinary. It does not ask what gender you are. It only asks how you want to feel.',
-              ].map((para, i) => (
-                <p
-                  key={i}
-                  className="reveal"
-                  style={{
-                    fontFamily: 'var(--font-sans)',
-                    fontSize: '14px',
-                    lineHeight: '26px',
-                    color: 'rgba(48,34,25,0.78)',
-                    transitionDelay: `${0.15 + i * 0.08}s`,
-                  }}
-                >
-                  {para}
-                </p>
-              ))}
-            </div>
+            <p className="ec-eyebrow mb-3">A feeling</p>
+            <p className="ec-pull">Ethereal Charm was born not in a laboratory, but from a feeling.</p>
+            <p className="ec-body">The unmistakable warmth of walking through a London market on a cold morning, the silk of a well-worn leather book, the quiet confidence of a room that smells extraordinary.</p>
+
+            <span className="ec-rule" aria-hidden="true" />
+            <p className="ec-eyebrow mb-3">Mother&apos;s Day, London</p>
+            <p className="ec-body">Our founder, Ankita Sharma, a New Zealander who found her creative home in London, spent years searching for a fragrance that felt both timeless and alive. When she could not find it, she made it herself.</p>
+            <p className="ec-pull">The first bottle was made on a Mother&apos;s Day in London — a fitting beginning for something born out of love.</p>
+
+            <span className="ec-rule" aria-hidden="true" />
+            <p className="ec-eyebrow mb-3">The making</p>
+            <p className="ec-body">Every bottle is handcrafted in London with precision and care. No shortcuts, no compromise.</p>
+            <p className="ec-body mt-4">The formula is a high-concentration parfum, more oil, less filler, so it lasts on the skin for hours without re-application.</p>
+
+            <span className="ec-rule" aria-hidden="true" />
+            <p className="ec-eyebrow mb-3">For anyone</p>
+            <p className="ec-body">Ethereal Charm is designed to be worn by anyone who refuses to be ordinary.</p>
+            <p className="ec-pull">It does not ask what gender you are. It only asks how you want to feel.</p>
           </div>
         </div>
       </section>
@@ -105,13 +97,13 @@ export default function AboutPage() {
       {/* ── CRAFTED FOR PRESENCE ──────────────────────────────────── */}
       <section
         className="relative overflow-hidden"
-        style={{ background: 'linear-gradient(135deg, #EFE8D8 0%, #F7F3E9 40%, #EFE8D8 100%)', padding: '72px 0' }}
+        style={{ background: 'linear-gradient(135deg, #EDE2C9 0%, #F5F0E4 40%, #EDE2C9 100%)', padding: '72px 0' }}
       >
 
         {/* Watermark */}
         <p
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none pointer-events-none hidden md:block"
-          style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(80px, 12vw, 160px)', color: 'rgba(180,154,96,0.04)', whiteSpace: 'nowrap', fontWeight: 300, letterSpacing: '0.12em' }}
+          style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(80px, 12vw, 160px)', color: 'rgba(181,152,93,0.04)', whiteSpace: 'nowrap', fontWeight: 300, letterSpacing: '0.12em' }}
         >
           PRESENCE
         </p>
@@ -129,21 +121,21 @@ export default function AboutPage() {
             </h2>
             <p
               className="reveal leading-relaxed mb-10 max-w-sm"
-              style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'rgba(48,34,25,0.78)', transitionDelay: '0.2s' }}
+              style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: '#302219', transitionDelay: '0.2s' }}
             >
               A scent is the most intimate thing a person can wear. Ethereal Charm is built to become part of you, not to overpower a room, but to linger in it long after you have left.
             </p>
             <Link
               href="/shop"
               className="reveal inline-flex items-center gap-3 group"
-              style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: GOLD, borderBottom: '1px solid rgba(180,154,96,0.6)', paddingBottom: '4px', transitionDelay: '0.3s' }}
+              style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: GOLD, borderBottom: '1px solid rgba(181,152,93,0.6)', paddingBottom: '4px', transitionDelay: '0.3s' }}
             >
               Shop the Collection
               <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
             </Link>
           </div>
 
-          <div className="reveal-right relative aspect-[4/3] overflow-hidden bg-[#E7D8B9]" style={{ transitionDelay: '0.15s' }}>
+          <div className="reveal-right relative aspect-[4/3] overflow-hidden bg-[#E5D4B2]" style={{ transitionDelay: '0.15s' }}>
             <Image src="/images/parfum-hero-wide.jpg" alt="Ethereal Charm Parfum on pale travertine" fill sizes="(min-width: 768px) 80vw, 160vw" className="object-cover" />
           </div>
         </div>
@@ -151,7 +143,7 @@ export default function AboutPage() {
 
       {/* ── WHAT WE STAND FOR ─────────────────────────────────────── */}
       <section
-        style={{ background: '#EFE8D8', borderTop: '1px solid rgba(180,154,96,0.18)', borderBottom: '1px solid rgba(180,154,96,0.18)', padding: '64px 0' }}
+        style={{ background: '#EDE2C9', borderTop: '1px solid rgba(181,152,93,0.18)', borderBottom: '1px solid rgba(181,152,93,0.18)', padding: '64px 0' }}
       >
         <div className="max-w-6xl mx-auto px-6 md:px-12">
           <p className="reveal tracking-[0.35em] uppercase font-light mb-16 text-center" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: GOLD }}>
@@ -166,16 +158,16 @@ export default function AboutPage() {
               <div
                 key={num}
                 className="reveal"
-                style={{ background: 'rgba(180,154,96,0.04)', border: '1px solid rgba(180,154,96,0.22)', padding: '40px 32px', position: 'relative', overflow: 'hidden', transitionDelay: delay }}
+                style={{ background: 'rgba(181,152,93,0.04)', border: '1px solid rgba(181,152,93,0.22)', padding: '40px 32px', position: 'relative', overflow: 'hidden', transitionDelay: delay }}
               >
-                <p className="absolute top-4 right-6 select-none pointer-events-none" style={{ fontFamily: 'var(--font-display)', fontSize: '64px', color: 'rgba(180,154,96,0.07)', fontWeight: 300, lineHeight: 1 }}>
+                <p className="absolute top-4 right-6 select-none pointer-events-none" style={{ fontFamily: 'var(--font-display)', fontSize: '64px', color: 'rgba(181,152,93,0.07)', fontWeight: 300, lineHeight: 1 }}>
                   {num}
                 </p>
-                <div style={{ width: 24, height: 1, background: 'rgba(180,154,96,0.75)', marginBottom: 24 }} />
+                <div style={{ width: 24, height: 1, background: 'rgba(181,152,93,0.75)', marginBottom: 24 }} />
                 <h3 className="font-light mb-4" style={{ fontFamily: 'var(--font-display)', fontSize: '22px', color: CREAM, lineHeight: 1.25 }}>
                   {title}
                 </h3>
-                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '22px', color: 'rgba(48,34,25,0.78)' }}>
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', lineHeight: '22px', color: '#302219' }}>
                   {body}
                 </p>
               </div>
@@ -197,60 +189,60 @@ export default function AboutPage() {
           {sent ? (
             <div className="text-center py-12">
               <div className="flex items-center justify-center gap-4 mb-6">
-                <div style={{ height: '1px', width: 40, background: 'rgba(180,154,96,0.6)' }} />
+                <div style={{ height: '1px', width: 40, background: 'rgba(181,152,93,0.6)' }} />
                 <div style={{ width: 6, height: 6, borderRadius: '50%', background: GOLD }} />
-                <div style={{ height: '1px', width: 40, background: 'rgba(180,154,96,0.6)' }} />
+                <div style={{ height: '1px', width: 40, background: 'rgba(181,152,93,0.6)' }} />
               </div>
               <p style={{ fontFamily: 'var(--font-display)', fontSize: '20px', color: CREAM, fontWeight: 300 }}>Message received.</p>
-              <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(48,34,25,0.78)', marginTop: 10 }}>We&apos;ll be in touch soon.</p>
+              <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: '#302219', marginTop: 10 }}>We&apos;ll be in touch soon.</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="reveal space-y-5" style={{ transitionDelay: '0.15s' }}>
               <div className="grid grid-cols-2 gap-5">
                 {[{ label: 'First Name', key: 'first' }, { label: 'Last Name', key: 'last' }].map(({ label, key }) => (
                   <div key={key}>
-                    <label className="block tracking-widest uppercase mb-2" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: 'rgba(48,34,25,0.78)' }}>{label}</label>
+                    <label className="block tracking-widest uppercase mb-2" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: '#302219' }}>{label}</label>
                     <input
                       type="text"
                       value={formData[key as keyof typeof formData]}
                       onChange={e => setFormData(d => ({ ...d, [key]: e.target.value }))}
-                      style={{ width: '100%', background: 'rgba(180,154,96,0.04)', border: '1px solid rgba(180,154,96,0.3)', color: CREAM, fontFamily: 'var(--font-sans)', fontSize: '13px', padding: '12px 16px', outline: 'none' }}
-                      onFocus={e => (e.currentTarget.style.borderColor = 'rgba(180,154,96,0.83)')}
-                      onBlur={e => (e.currentTarget.style.borderColor = 'rgba(180,154,96,0.3)')}
+                      style={{ width: '100%', background: 'rgba(181,152,93,0.04)', border: '1px solid rgba(181,152,93,0.3)', color: CREAM, fontFamily: 'var(--font-sans)', fontSize: '13px', padding: '12px 16px', outline: 'none' }}
+                      onFocus={e => (e.currentTarget.style.borderColor = 'rgba(181,152,93,0.83)')}
+                      onBlur={e => (e.currentTarget.style.borderColor = 'rgba(181,152,93,0.3)')}
                     />
                   </div>
                 ))}
               </div>
               <div>
-                <label className="block tracking-widest uppercase mb-2" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: 'rgba(48,34,25,0.78)' }}>Email</label>
+                <label className="block tracking-widest uppercase mb-2" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: '#302219' }}>Email</label>
                 <input
                   type="email"
                   required
                   value={formData.email}
                   onChange={e => setFormData(d => ({ ...d, email: e.target.value }))}
-                  style={{ width: '100%', background: 'rgba(180,154,96,0.04)', border: '1px solid rgba(180,154,96,0.3)', color: CREAM, fontFamily: 'var(--font-sans)', fontSize: '13px', padding: '12px 16px', outline: 'none' }}
-                  onFocus={e => (e.currentTarget.style.borderColor = 'rgba(180,154,96,0.83)')}
-                  onBlur={e => (e.currentTarget.style.borderColor = 'rgba(180,154,96,0.3)')}
+                  style={{ width: '100%', background: 'rgba(181,152,93,0.04)', border: '1px solid rgba(181,152,93,0.3)', color: CREAM, fontFamily: 'var(--font-sans)', fontSize: '13px', padding: '12px 16px', outline: 'none' }}
+                  onFocus={e => (e.currentTarget.style.borderColor = 'rgba(181,152,93,0.83)')}
+                  onBlur={e => (e.currentTarget.style.borderColor = 'rgba(181,152,93,0.3)')}
                 />
               </div>
               <div>
-                <label className="block tracking-widest uppercase mb-2" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: 'rgba(48,34,25,0.78)' }}>Message</label>
+                <label className="block tracking-widest uppercase mb-2" style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: '#302219' }}>Message</label>
                 <textarea
                   rows={5}
                   value={formData.message}
                   onChange={e => setFormData(d => ({ ...d, message: e.target.value }))}
-                  style={{ width: '100%', background: 'rgba(180,154,96,0.04)', border: '1px solid rgba(180,154,96,0.3)', color: CREAM, fontFamily: 'var(--font-sans)', fontSize: '13px', padding: '12px 16px', outline: 'none', resize: 'none' }}
-                  onFocus={e => (e.currentTarget.style.borderColor = 'rgba(180,154,96,0.83)')}
-                  onBlur={e => (e.currentTarget.style.borderColor = 'rgba(180,154,96,0.3)')}
+                  style={{ width: '100%', background: 'rgba(181,152,93,0.04)', border: '1px solid rgba(181,152,93,0.3)', color: CREAM, fontFamily: 'var(--font-sans)', fontSize: '13px', padding: '12px 16px', outline: 'none', resize: 'none' }}
+                  onFocus={e => (e.currentTarget.style.borderColor = 'rgba(181,152,93,0.83)')}
+                  onBlur={e => (e.currentTarget.style.borderColor = 'rgba(181,152,93,0.3)')}
                 />
               </div>
               <button
                 type="submit"
                 disabled={sending}
                 className="w-full py-4 transition-all duration-300 disabled:opacity-50"
-                style={{ background: 'rgba(180,154,96,0.08)', border: '1px solid rgba(180,154,96,0.6)', color: GOLD, fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase' }}
-                onMouseEnter={e => { if (!sending) { e.currentTarget.style.background = 'rgba(180,154,96,0.27)'; e.currentTarget.style.borderColor = 'rgba(180,154,96,1)' } }}
-                onMouseLeave={e => { e.currentTarget.style.background = 'rgba(180,154,96,0.08)'; e.currentTarget.style.borderColor = 'rgba(180,154,96,0.6)' }}
+                style={{ background: 'rgba(181,152,93,0.08)', border: '1px solid rgba(181,152,93,0.6)', color: GOLD, fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase' }}
+                onMouseEnter={e => { if (!sending) { e.currentTarget.style.background = 'rgba(181,152,93,0.27)'; e.currentTarget.style.borderColor = 'rgba(181,152,93,1)' } }}
+                onMouseLeave={e => { e.currentTarget.style.background = 'rgba(181,152,93,0.08)'; e.currentTarget.style.borderColor = 'rgba(181,152,93,0.6)' }}
               >
                 {sending ? 'Sending...' : 'Send Message'}
               </button>
@@ -262,16 +254,16 @@ export default function AboutPage() {
       {/* ── FINAL CTA ─────────────────────────────────────────────── */}
       <section
         className="relative overflow-hidden"
-        style={{ background: 'linear-gradient(180deg, #F7F3E9 0%, #EFE8D8 100%)', borderTop: '1px solid rgba(180,154,96,0.18)', padding: '80px 0', textAlign: 'center' }}
+        style={{ background: 'linear-gradient(180deg, #F5F0E4 0%, #EDE2C9 100%)', borderTop: '1px solid rgba(181,152,93,0.18)', padding: '80px 0', textAlign: 'center' }}
       >
         <div className="relative z-10">
-          <p className="reveal mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'rgba(48,34,25,0.78)', letterSpacing: '0.1em' }}>
+          <p className="reveal mb-4" style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: '#302219', letterSpacing: '0.1em' }}>
             Ready to experience Ethereal Charm?
           </p>
           <Link
             href="/shop"
             className="reveal inline-block transition-all duration-300"
-            style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#F7F3E9', background: GOLD, padding: '16px 40px', transitionDelay: '0.1s' }}
+            style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#F5F0E4', background: GOLD, padding: '16px 40px', transitionDelay: '0.1s' }}
           >
             Explore the Collection
           </Link>
