@@ -66,7 +66,7 @@ export default function Navbar() {
         style={{ top: promoActive ? STRIP_HEIGHT : 0 }}
       >
         <Link href="/" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 md:gap-3.5 min-w-0">
-          <Image src="/images/logo.png" alt="Ethereal Charm" width={48} height={48} priority className="rounded-full shrink-0 w-10 h-10 md:w-12 md:h-12 object-cover" />
+          <Image src="/images/emblem.png" alt="Ethereal Charm" width={96} height={96} priority className="shrink-0 w-11 h-11 md:w-[52px] md:h-[52px] object-contain drop-shadow-[0_1px_2px_rgba(48,34,25,0.38)]" />
           <span className="uppercase text-[#302219] whitespace-nowrap text-[clamp(15px,4.7vw,19px)] md:text-[24px]" style={{ fontFamily: 'var(--font-display)', letterSpacing: '0.14em', fontWeight: 600 }}>
             Ethereal Charm
           </span>

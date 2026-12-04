@@ -52,7 +52,7 @@ const brandSchema = {
   '@type': 'Brand',
   name: 'Ethereal Charm',
   url: BASE_URL,
-  logo: `${BASE_URL}/images/bottle.png`,
+  logo: `${BASE_URL}/images/emblem.png`,
   description: 'Ethereal Charm is an independent luxury parfum brand. Gender-neutral, high-concentration, handcrafted in London.',
   slogan: 'Discover the Essence of Ethereal Charm',
   founder: {

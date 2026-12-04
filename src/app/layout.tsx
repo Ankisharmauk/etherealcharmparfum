@@ -84,7 +84,7 @@ const organizationSchema = {
   '@type': 'Organization',
   name: 'Ethereal Charm',
   url: BASE_URL,
-  logo: `${BASE_URL}/images/bottle.png`,
+  logo: `${BASE_URL}/images/emblem.png`,
   description: 'A luxury gender-neutral parfum handcrafted in London.',
   foundingLocation: { '@type': 'Place', name: 'London, United Kingdom' },
   taxID: '77 564 307 579',

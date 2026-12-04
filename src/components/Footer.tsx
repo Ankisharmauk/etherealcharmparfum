@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { useState } from 'react'
 
 function InstagramIcon() {
@@ -73,6 +74,7 @@ export default function Footer() {
       <div className="ec-wrap pt-12 pb-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-9 mb-10">
           <div className="col-span-2">
+            <Image src="/images/emblem.png" alt="" width={128} height={128} className="w-16 h-16 object-contain mb-4" />
             <p className="uppercase text-[#F5F0E4] mb-3" style={{ fontFamily: 'var(--font-display)', letterSpacing: '0.2em', fontSize: 18 }}>Ethereal Charm</p>
             <p className="ec-body max-w-xs">A luxurious, gender-neutral parfum. Crafted in London.</p>
             <div className="flex items-center gap-2 mt-3 -ml-3">
