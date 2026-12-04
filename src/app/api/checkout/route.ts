@@ -43,8 +43,7 @@ export async function POST(req: NextRequest) {
     }
   })
 
-  const session = await stripe.checkout.sessions.create({
-    payment_method_types: ['card'],
+  const params: Stripe.Checkout.SessionCreateParams = {
     line_items,
     mode: 'payment',
     ...(anySale ? { metadata: { promotion: BLACK_FRIDAY.id } } : {}),
@@ -53,7 +52,16 @@ export async function POST(req: NextRequest) {
     shipping_address_collection: {
       allowed_countries: ['AU'],
     },
-  })
+  }
+
+  // Cards and Afterpay. If Stripe ever refuses Afterpay (switched off, or an amount outside its limits), the customer can still pay by card.
+  let session
+  try {
+    session = await stripe.checkout.sessions.create({ ...params, payment_method_types: ['card', 'afterpay_clearpay'] })
+  } catch (error) {
+    console.error('Afterpay unavailable, offering card only:', error instanceof Error ? error.message : error)
+    session = await stripe.checkout.sessions.create({ ...params, payment_method_types: ['card'] })
+  }
 
   return NextResponse.json({ url: session.url })
 }

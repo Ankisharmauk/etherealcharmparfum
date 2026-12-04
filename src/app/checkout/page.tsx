@@ -1,5 +1,6 @@
 'use client'
 
+import AfterpayNote from '@/components/AfterpayNote'
 import { useCart } from '@/context/CartContext'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
@@ -97,6 +98,7 @@ export default function CheckoutPage() {
                 <span className="text-[#302219]/72 text-xs tracking-widest uppercase" style={{ fontFamily: 'var(--font-sans)' }}>Total</span>
                 <span className="text-[#302219] text-xl" style={{ fontFamily: 'var(--font-display)' }}>A${total.toFixed(2)}</span>
               </div>
+              <AfterpayNote amount={total} className="mb-4" />
               <p className="text-[#302219]/72 text-xs mb-6 text-center" style={{ fontFamily: 'var(--font-sans)' }}>
                 Shipping &amp; taxes calculated by Stripe
               </p>

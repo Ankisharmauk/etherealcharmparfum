@@ -39,8 +39,9 @@ async function atAsync(iso, fn) {
 
 // ── Stripe stand-in: records the session it is asked to create ───────────────
 const created = []
+let refuseAfterpay = false
 class FakeStripe {
-  constructor() { this.checkout = { sessions: { create: async (args) => { created.push(args); return { url: 'https://checkout.stripe.test/session' } } } } }
+  constructor() { this.checkout = { sessions: { create: async (args) => { if (refuseAfterpay && args.payment_method_types.includes('afterpay_clearpay')) throw new Error('afterpay refused'); created.push(args); return { url: 'https://checkout.stripe.test/session' } } } } }
 }
 const stripePath = require.resolve('stripe', { paths: [root] })
 const stub = new Module(stripePath)
@@ -133,6 +134,11 @@ async function main() {
   ok(/lowestSalePrice/.test(read('src/data/promotion.ts')) && promo.lowestSalePrice() === 35, 'the strip says "Parfum from A$35"')
   const slug = read('src/app/shop/[slug]/page.tsx')
   ok(/handleAdd/.test(slug) && /Add to Bag/.test(slug) && /SUBSCRIPTION_INTERVALS/.test(slug) && /product\.details\.map/.test(slug), 'the product page keeps add to bag, the subscription options and the product details')
+  ok(during.session.payment_method_types.join() === 'card,afterpay_clearpay', 'the checkout offers cards and Afterpay')
+  refuseAfterpay = true
+  const fallback = await pay('2026-12-04T10:00:00+11:00', [{ id: 'ethereal-charm-25ml', quantity: 1 }])
+  ok(fallback.status === 200 && fallback.session.payment_method_types.join() === 'card' && amounts(fallback.session).join() === '11900', 'if Stripe refuses Afterpay, the customer can still pay A$119 by card')
+  refuseAfterpay = false
 
   console.log(failed ? `\n${failed} check(s) FAILED` : '\nAll Black Friday checks passed')
   process.exit(failed ? 1 : 0)

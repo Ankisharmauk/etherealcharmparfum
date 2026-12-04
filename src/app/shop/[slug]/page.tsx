@@ -5,6 +5,7 @@ import { useCart } from '@/context/CartContext'
 import { usePromo } from '@/context/PromoContext'
 import { unitPrice } from '@/data/promotion'
 import PriceTag from '@/components/PriceTag'
+import AfterpayNote from '@/components/AfterpayNote'
 import OlfactorySignature from '@/components/OlfactorySignature'
 import LivePrice from '@/components/LivePrice'
 import Image from 'next/image'
@@ -94,6 +95,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
               <PriceTag unit={unit} size="lg" tone="light" />
             </div>
             {unit.onSale && <p className="ec-eyebrow -mt-3 mb-6">Black Friday Week · Ends 30 November</p>}
+            {mode === 'once' && <AfterpayNote amount={unit.price} className="-mt-3 mb-6" />}
 
             <p className="ec-body mb-8">{product.longDescription}</p>
 

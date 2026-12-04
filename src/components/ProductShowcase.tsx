@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import PriceTag from '@/components/PriceTag'
+import AfterpayNote from '@/components/AfterpayNote'
 import { products } from '@/data/products'
 import { unitPrice } from '@/data/promotion'
 
@@ -20,7 +21,8 @@ export default function ProductShowcase({ promoActive, headingLevel = 'h3' }: { 
             <p className="ec-eyebrow mt-2">{p.size} Parfum</p>
             <span className="ec-rule" aria-hidden="true" />
             <p className="ec-display italic max-w-xs" style={{ fontSize: '1.3rem', lineHeight: 1.45 }}>{p.line}</p>
-            <p className="mt-5 mb-6"><PriceTag unit={unitPrice(p, promoActive)} size="md" tone={signature ? 'dark' : 'light'} /></p>
+            <p className="mt-5 mb-1"><PriceTag unit={unitPrice(p, promoActive)} size="md" tone={signature ? 'dark' : 'light'} /></p>
+            <AfterpayNote amount={unitPrice(p, promoActive).price} className="mb-6 max-w-xs" />
             <Link href={`/shop/${p.slug}`} className="ec-btn w-full max-w-xs mt-auto">{p.cta}</Link>
           </article>
         )
