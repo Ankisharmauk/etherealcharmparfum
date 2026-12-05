@@ -79,7 +79,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
 
           {/* Photograph */}
           <div className="relative h-[52svh] min-h-[340px] md:h-auto md:aspect-[4/5] md:sticky md:top-[104px] overflow-hidden bg-[#E5D4B2]">
-            <Image src="/images/parfum-hero-wide.jpg" alt={`${product.name}, ${product.size}`} fill priority sizes="(min-width: 768px) 80vw, 170vw" className="object-cover" style={{ objectPosition: '50% 55%' }} />
+            <Image src={product.heroImage} alt={`${product.name}, ${product.size}`} fill priority sizes="(min-width: 768px) 80vw, 170vw" className="object-cover" style={{ objectPosition: '50% 55%' }} />
             {product.badge && <span className="ec-eyebrow absolute top-3 left-3 bg-[#F5F0E4]/90 px-3 py-1.5" style={{ color: '#302219', fontSize: 10 }}>{product.badge}</span>}
           </div>
 

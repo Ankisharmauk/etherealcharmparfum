@@ -14,6 +14,8 @@ export interface Product {
   cta: string
   details: string[]
   image: string
+  /** Wide version for the product page and link previews. */
+  heroImage: string
   badge?: string
 }
 
@@ -38,6 +40,7 @@ export const products: Product[] = [
       '10 ml spray bottle',
     ],
     image: '/images/parfum-travertine.jpg',
+    heroImage: '/images/parfum-hero-wide.jpg',
     badge: 'Elegance on the go',
   },
   {
@@ -59,7 +62,8 @@ export const products: Product[] = [
       'Long-lasting formula — 8 to 12 hours',
       '25 ml spray bottle',
     ],
-    image: '/images/parfum-travertine.jpg',
+    image: '/images/parfum-25ml.jpg',
+    heroImage: '/images/parfum-25ml-wide.jpg',
     badge: 'The signature collection',
   },
 ]

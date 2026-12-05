@@ -49,13 +49,13 @@ export async function generateMetadata({
       description,
       url: `${BASE_URL}/shop/${product.slug}`,
       type: 'website',
-      images: [{ url: '/images/parfum-hero-wide.jpg', width: 2110, height: 1349, alt: product.name }],
+      images: [{ url: product.heroImage, width: 2110, height: 1349, alt: product.name }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: ['/images/parfum-hero-wide.jpg'],
+      images: [product.heroImage],
     },
     other: {
       'product:price:amount': String(unitPrice(product, isPromoActive(new Date())).price),
