@@ -140,7 +140,7 @@ export default function CreatorsPage() {
         <div className="absolute bottom-0 left-0 right-0" style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(181,152,93,0.45) 40%, rgba(181,152,93,0.45) 60%, transparent)' }} />
       </section>
 
-      <EditorialBand eyebrow="The ritual" title="Fragrance is personal. Share yours." body="A written review, a photograph, or a video of the bottle and the moment you wear it. Showing your face is always optional." src="/images/stock/creator-skincare.jpg" alt="A woman at a vanity mirror in soft morning light" pos="50% 35%" />
+      <EditorialBand eyebrow="The ritual" title="Fragrance is personal. Share yours." body="A written review, a photograph, or a video of the bottle and the moment you wear it. Showing your face is always optional." src="/images/stock/creator-perfume.jpg" alt="A woman spraying perfume at her neck in soft window light" pos="50% 50%" />
 
       {/* ── A. WAYS TO PARTICIPATE ────────────────────────────────── */}
       <section style={{ background: 'linear-gradient(180deg, #F5F0E4 0%, #EDE2C9 60%, #F5F0E4 100%)', padding: '100px 0' }}>

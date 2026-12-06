@@ -209,7 +209,7 @@ export default function WholesalePartnershipsPage() {
         </div>
       </section>
 
-      <EditorialBand eyebrow="Events & communities" title="Introduced through the occasions that matter" body="Introduce Ethereal Charm through curated events, member experiences or campaigns." src="/images/london-townhouse.jpg" alt="A white London townhouse in soft daylight" pos="50% 50%" note="Photography is illustrative. It does not show confirmed Ethereal Charm partners." />
+      <EditorialBand eyebrow="Events & communities" title="Introduced through the occasions that matter" body="Introduce Ethereal Charm through curated events, member experiences or campaigns." src="/images/london-townhouse.jpg" alt="A white London townhouse in soft daylight" pos="50% 50%" />
 
       {/* ── C. ENQUIRY FORM ────────────────────────────────────────── */}
       <section id="enquire" style={{ padding: '100px 24px 120px', scrollMarginTop: '80px' }}>

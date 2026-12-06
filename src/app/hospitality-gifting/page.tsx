@@ -130,7 +130,7 @@ export default function HospitalityGiftingPage() {
         <div className="absolute bottom-0 left-0 right-0" style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(181,152,93,0.45) 40%, rgba(181,152,93,0.45) 60%, transparent)' }} />
       </section>
 
-      <EditorialBand eyebrow="Spa & wellness" title="A calm, considered gift for guests" body="Spa and wellness gifting, premium-suite welcome gifts and guest celebration gifts, with a quiet, distinctive London parfum." src="/images/stock/spa-candle.jpg" alt="A candle and a rolled towel on a spa massage table" pos="50% 50%" note="Photography is illustrative. It does not show confirmed Ethereal Charm partners." />
+      <EditorialBand eyebrow="Spa & wellness" title="A calm, considered gift for guests" body="Spa and wellness gifting, premium-suite welcome gifts and guest celebration gifts, with a quiet, distinctive London parfum." src="/images/stock/spa-candle.jpg" alt="A candle and a rolled towel on a spa massage table" pos="50% 50%" />
 
       {/* ── A. HOSPITALITY OPPORTUNITIES ──────────────────────────── */}
       <section style={{ background: 'linear-gradient(180deg, #F5F0E4 0%, #EDE2C9 60%, #F5F0E4 100%)', padding: '100px 0' }}>
