@@ -149,3 +149,27 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   html { scroll-behavior: auto; }
   .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; transition: none; }
 }
+
+/* Editorial photograph-and-text bands (partnerships, creators) */
+.ec-band { display: grid; grid-template-columns: 1fr; }
+.ec-band-photo { position: relative; height: 340px; overflow: hidden; }
+.ec-band-text { display: flex; flex-direction: column; justify-content: center; padding: 3rem 1.5rem 3.5rem; }
+.ec-band-eyebrow { font-family: var(--font-sans); font-size: 12px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: #5a4128; margin-bottom: 14px; }
+.ec-band-title { font-family: var(--font-display); font-size: clamp(30px, 6.4vw, 46px); font-weight: 400; line-height: 1.12; color: #2a1c13; margin-bottom: 18px; }
+.ec-band-body { font-family: var(--font-sans); font-size: 16px; line-height: 1.8; color: #302219; max-width: 34rem; }
+.ec-band-note { font-family: var(--font-sans); font-size: 13px; line-height: 1.6; font-style: italic; color: #4a3624; margin-top: 18px; max-width: 34rem; }
+@media (min-width: 768px) {
+  .ec-band { grid-template-columns: 1fr 1fr; min-height: 560px; }
+  .ec-band-photo { height: auto; }
+  .ec-band-flip .ec-band-photo { order: 2; }
+  .ec-band-text { padding: 4rem clamp(2.5rem, 6vw, 6rem); }
+}
+
+/* Readability on the partnership and creator pages: larger, darker text; headings stand out; nothing is left faded */
+.ec-read p:not([class*="tracking"]):not(.ec-band-eyebrow):not(.ec-band-note) { font-size: max(15px, 1em) !important; line-height: 1.75 !important; color: #302219 !important; }
+.ec-read p[class*="tracking"] { font-size: 12px !important; font-weight: 600 !important; color: #4f3a24 !important; }
+.ec-read h2:not(.ec-band-title) { font-weight: 400 !important; font-size: clamp(32px, 5vw, 50px) !important; color: #2a1c13 !important; }
+.ec-read h3 { font-size: clamp(18px, 2.4vw, 22px) !important; font-weight: 600 !important; color: #2a1c13 !important; }
+.ec-read label { font-size: 12px !important; font-weight: 600 !important; color: #3a2a1b !important; }
+.ec-read .reveal { animation: ec-reveal-failsafe 0s linear 2.8s forwards; }
+@keyframes ec-reveal-failsafe { to { opacity: 1; transform: none; } }

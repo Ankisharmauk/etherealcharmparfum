@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import EditorialBand from '@/components/EditorialBand'
 
 const DARK = '#F5F0E4'
 const GOLD = '#664F35'
@@ -107,7 +108,7 @@ export default function WholesalePartnershipsPage() {
   }
 
   return (
-    <div style={{ background: DARK }}>
+    <div className="ec-read" style={{ background: DARK }}>
 
       {/* ── HERO ───────────────────────────────────────────────────── */}
       <section
@@ -158,6 +159,8 @@ export default function WholesalePartnershipsPage() {
         </div>
       </section>
 
+      <EditorialBand eyebrow="Boutiques & retail" title="A parfum made to be displayed with care" body="A gender-neutral parfum, handcrafted in London, in a gold-label bottle that suits a considered shelf. Begin with a small trial and see how your customers respond." src="/images/parfum-25ml-wide.jpg" alt="Ethereal Charm Parfum, black cap and gold label, on pale travertine" pos="50% 50%" />
+
       {/* ── A. PARTNERSHIP OPPORTUNITIES ──────────────────────────── */}
       <section style={{ background: 'linear-gradient(180deg, #F5F0E4 0%, #EDE2C9 60%, #F5F0E4 100%)', padding: '100px 0' }}>
         <div className="max-w-6xl mx-auto px-6 md:px-12">
@@ -187,6 +190,8 @@ export default function WholesalePartnershipsPage() {
         </div>
       </section>
 
+      <EditorialBand eyebrow="Gifting" title="Gifts that are remembered" body="Bespoke fragrance gifts for clients, teams, launches and special occasions, presented with care." src="/images/stock/gifting-boxes.jpg" alt="Elegantly wrapped gift boxes tied with ribbon" flip tone="champagne" pos="50% 55%" />
+
       {/* ── B. WHY ETHEREAL CHARM ─────────────────────────────────── */}
       <section style={{ background: '#EDE2C9', borderTop: '1px solid rgba(181,152,93,0.18)', borderBottom: '1px solid rgba(181,152,93,0.18)', padding: '100px 0' }}>
         <div className="max-w-3xl mx-auto px-6 md:px-12">
@@ -203,6 +208,8 @@ export default function WholesalePartnershipsPage() {
           </div>
         </div>
       </section>
+
+      <EditorialBand eyebrow="Events & communities" title="Introduced through the occasions that matter" body="Introduce Ethereal Charm through curated events, member experiences or campaigns." src="/images/london-townhouse.jpg" alt="A white London townhouse in soft daylight" pos="50% 50%" note="Photography is illustrative. It does not show confirmed Ethereal Charm partners." />
 
       {/* ── C. ENQUIRY FORM ────────────────────────────────────────── */}
       <section id="enquire" style={{ padding: '100px 24px 120px', scrollMarginTop: '80px' }}>

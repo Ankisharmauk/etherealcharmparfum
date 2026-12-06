@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import EditorialBand from '@/components/EditorialBand'
 
 const DARK = '#F5F0E4'
 const GOLD = '#664F35'
@@ -107,7 +108,7 @@ export default function CreatorsPage() {
   }
 
   return (
-    <div style={{ background: DARK }}>
+    <div className="ec-read" style={{ background: DARK }}>
 
       {/* ── HERO ───────────────────────────────────────────────────── */}
       <section
@@ -139,6 +140,8 @@ export default function CreatorsPage() {
         <div className="absolute bottom-0 left-0 right-0" style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(181,152,93,0.45) 40%, rgba(181,152,93,0.45) 60%, transparent)' }} />
       </section>
 
+      <EditorialBand eyebrow="The ritual" title="Fragrance is personal. Share yours." body="A written review, a photograph, or a video of the bottle and the moment you wear it. Showing your face is always optional." src="/images/stock/creator-skincare.jpg" alt="A woman at a vanity mirror in soft morning light" pos="50% 35%" />
+
       {/* ── A. WAYS TO PARTICIPATE ────────────────────────────────── */}
       <section style={{ background: 'linear-gradient(180deg, #F5F0E4 0%, #EDE2C9 60%, #F5F0E4 100%)', padding: '100px 0' }}>
         <div className="max-w-6xl mx-auto px-6 md:px-12">
@@ -168,6 +171,8 @@ export default function CreatorsPage() {
         </div>
       </section>
 
+      <EditorialBand eyebrow="Content" title="Created with intention" body="Film the bottle, the unboxing or the spray. Tell us how it feels, in your own words and your own style." src="/images/stock/creator-filming.jpg" alt="A creator filming herself at a lit vanity mirror" flip tone="champagne" pos="50% 30%" />
+
       {/* ── B. HOW REWARDS WORK ───────────────────────────────────── */}
       <section style={{ background: '#EDE2C9', borderTop: '1px solid rgba(181,152,93,0.18)', borderBottom: '1px solid rgba(181,152,93,0.18)', padding: '100px 0' }}>
         <div className="max-w-6xl mx-auto px-6 md:px-12">
@@ -196,6 +201,8 @@ export default function CreatorsPage() {
           </div>
         </div>
       </section>
+
+      <EditorialBand eyebrow="Rewards" title="Recognised for considered work" body="Exclusive discount codes, complimentary samples, store credit, commission on qualifying referred sales and early access to launches and collaborations." src="/images/stock/creator-marble.jpg" alt="Beauty products on a round marble table" pos="50% 40%" />
 
       {/* ── C. REWARDS ────────────────────────────────────────────── */}
       <section style={{ padding: '100px 0' }}>
